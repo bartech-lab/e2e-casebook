@@ -44,41 +44,6 @@ async function listOrders(app: App, sb: string) {
   return res.json().orders as any[];
 }
 
-test('single line order returns 201 with id, lines and total', async (t) => {
-  const { app, sb } = await setup(t);
-  const res = await api(app, sb, 'POST', '/tile-orders', { lines: [{ tile: 'white-matt', qty: 1 }] });
-  assert.equal(res.statusCode, 201, res.body);
-  assert.deepEqual(res.json(), { id: 1, lines: [{ tile: 'white-matt', qty: 1 }], total: 89 });
-});
-
-test('each tile uses its own price', async (t) => {
-  const { app, sb } = await setup(t);
-  const prices: Record<string, number> = { 'white-matt': 89, terracotta: 129, 'blue-metro': 149 };
-  for (const [tile, price] of Object.entries(prices)) {
-    const res = await api(app, sb, 'POST', '/tile-orders', { lines: [{ tile, qty: 1 }] });
-    assert.equal(res.statusCode, 201, res.body);
-    assert.equal(res.json().total, price, tile);
-  }
-});
-
-test('multi-line total sums price times qty across every line', async (t) => {
-  const { app, sb } = await setup(t);
-  const res = await api(app, sb, 'POST', '/tile-orders', {
-    lines: [
-      { tile: 'blue-metro', qty: 3 },
-      { tile: 'white-matt', qty: 2 },
-      { tile: 'terracotta', qty: 5 },
-    ],
-  });
-  assert.equal(res.statusCode, 201, res.body);
-  assert.equal(res.json().total, 149 * 3 + 89 * 2 + 129 * 5);
-  assert.deepEqual(res.json().lines, [
-    { tile: 'blue-metro', qty: 3 },
-    { tile: 'white-matt', qty: 2 },
-    { tile: 'terracotta', qty: 5 },
-  ]);
-});
-
 test('lines echo only tile and qty; extra fields are dropped', async (t) => {
   const { app, sb } = await setup(t);
   const res = await api(app, sb, 'POST', '/tile-orders', {

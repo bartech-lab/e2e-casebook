@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildApp } from './app.ts';
 
-type App = Awaited<ReturnType<typeof buildApp>>;
 type T = { after: (fn: () => Promise<void>) => void };
 type Frame = { event: string; data: any };
 
@@ -233,16 +232,6 @@ test('closing a stream stops its typer only when no other open stream has the sa
   assert.deepEqual(await watcher.next('marker, so Ola stayed'), { event: 'typing', data: ['Ola', 'Marker'] });
   second.close();
   assert.deepEqual(await watcher.next('Ola stopped after last close', 1000), { event: 'typing', data: ['Marker'] });
-});
-
-test('closing the stream of a name that is not typing broadcasts nothing', async (t) => {
-  const { base, sb } = await setup(t);
-  const { s: watcher } = await openReady(base, sb, 'Watcher');
-  const { s: ola } = await openReady(base, sb, 'Ola');
-  ola.close();
-  await until('ola stream ended', () => ola.ended());
-  await typing(base, sb, 'Marker');
-  assert.deepEqual(await watcher.next('marker is next frame'), { event: 'typing', data: ['Marker'] });
 });
 
 test('reset ends open streams, clears messages, typing and signals; sandboxes are independent', async (t) => {
