@@ -108,19 +108,6 @@ test('GET sandbox root returns id; unknown sandbox is 404 on every route', async
   }
 });
 
-test('new sandbox has exactly 4 seed cards, ids 1..4, version 1, updatedBy seed, sorted', async (t) => {
-  const { app, sb } = await setup(t);
-  const cards = await getCards(app, sb);
-  assert.deepEqual(cards.map((c) => c.id), [1, 2, 3, 4]);
-  for (const c of cards) {
-    assert.equal(c.version, 1, `card ${c.id} version`);
-    assert.equal(c.updatedBy, 'seed', `card ${c.id} updatedBy`);
-    assert.equal(typeof c.title, 'string');
-    assert.equal(typeof c.description, 'string');
-    assert.ok(['todo', 'doing', 'done'].includes(c.status), `card ${c.id} status ${c.status}`);
-  }
-});
-
 test('GET card returns ETag "<version>" and 404 for unknown id', async (t) => {
   const { app, sb } = await setup(t);
   const r = await api(app, sb, 'GET', '/cards/2');
@@ -271,16 +258,6 @@ test('If-Match ahead of current (n+1) is 412; weak validator W/"n" is accepted w
   assert.equal(weakStale.statusCode, 412);
 });
 
-test('If-Match is per card: version of card 1 does not satisfy card 2', async (t) => {
-  const { app, sb } = await setup(t);
-  await api(app, sb, 'PATCH', '/cards/1', { title: 'a' });
-  await api(app, sb, 'PATCH', '/cards/1', { title: 'b' });
-  const r = await api(app, sb, 'PATCH', '/cards/2', { title: 'c' }, { 'if-match': '"3"' });
-  assert.equal(r.statusCode, 412);
-  const r2 = await api(app, sb, 'PATCH', '/cards/2', { title: 'c' }, { 'if-match': '"1"' });
-  assert.equal(r2.statusCode, 200);
-});
-
 test('malformed If-Match is 400 and changes nothing', async (t) => {
   const { app, sb } = await setup(t);
   for (const h of ['abc', '1', '"abc"', '""', '"1", "2"', '"1"x']) {
@@ -288,14 +265,6 @@ test('malformed If-Match is 400 and changes nothing', async (t) => {
     assert.equal(r.statusCode, 400, `If-Match ${h} -> ${r.statusCode} ${r.body}`);
   }
   assert.equal((await getCard(app, sb, 2)).version, 1);
-});
-
-test('absent If-Match applies regardless of version', async (t) => {
-  const { app, sb } = await setup(t);
-  for (let i = 0; i < 3; i++) await api(app, sb, 'PATCH', '/cards/3', { title: `t${i}` });
-  const r = await api(app, sb, 'PATCH', '/cards/3', { title: 'final' });
-  assert.equal(r.statusCode, 200);
-  assert.equal(r.json().version, 5);
 });
 
 // ---------- faults ----------

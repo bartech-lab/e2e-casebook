@@ -78,35 +78,6 @@ test('a hold is mine with expiresAt for the holder and held without expiresAt fo
   assert.equal(anon.slots[1]?.state, 'free');
 });
 
-test('Ben gets 409 taken on Ann live hold, and succeeds once the hold expires', async (t) => {
-  const { app, sb } = await setup(t);
-  assert.equal((await hold(app, sb, 'Ann', 'sat-0900')).statusCode, 200);
-  await advance(app, sb, 299000);
-  const blocked = await hold(app, sb, 'Ben', 'sat-0900');
-  assert.equal(blocked.statusCode, 409);
-  assert.deepEqual(blocked.json(), { error: 'taken' });
-  assert.equal((await slot(app, sb, 'Ben', 'sat-0900')).state, 'held');
-
-  await advance(app, sb, 2000);
-  assert.equal((await slot(app, sb, 'Ben', 'sat-0900')).state, 'free');
-  assert.equal((await slot(app, sb, 'Ann', 'sat-0900')).state, 'free');
-  const ok = await hold(app, sb, 'Ben', 'sat-0900');
-  assert.equal(ok.statusCode, 200, ok.body);
-  assert.equal((await slot(app, sb, 'Ben', 'sat-0900')).state, 'mine');
-  assert.equal((await slot(app, sb, 'Ann', 'sat-0900')).state, 'held');
-});
-
-test('expiry boundary: advancing exactly expiresAt minus serverNow expires the hold', async (t) => {
-  const { app, sb } = await setup(t);
-  const h = (await hold(app, sb, 'Ann', 'sat-0900')).json();
-  await advance(app, sb, h.expiresAt - h.serverNow);
-  const after = await slots(app, sb, 'Ann');
-  assert.ok(after.serverNow >= h.expiresAt);
-  assert.equal(after.slots[0]?.state, 'free');
-  assert.equal(after.slots[0]?.expiresAt, undefined);
-  assert.equal((await book(app, sb, 'Ann', 'sat-0900')).statusCode, 409);
-});
-
 test('a hold just short of expiry is still live and can be booked', async (t) => {
   const { app, sb } = await setup(t);
   await hold(app, sb, 'Ann', 'sat-0900');

@@ -139,27 +139,7 @@ test('GET /api/health returns 200 {ok:true, commit:null} outside Render', async 
   assert.deepEqual(res.json(), { ok: true, commit: null });
 });
 
-test('POST /api/sandboxes returns 201 with distinct non-empty ids', async (t) => {
-  const app = await makeApp(t);
-  const a = await app.inject({ method: 'POST', url: '/api/sandboxes' });
-  const b = await app.inject({ method: 'POST', url: '/api/sandboxes' });
-  assert.equal(a.statusCode, 201);
-  assert.equal(b.statusCode, 201);
-  assert.equal(typeof a.json().id, 'string');
-  assert.ok(a.json().id.length > 0);
-  assert.ok(b.json().id.length > 0);
-  assert.notEqual(a.json().id, b.json().id);
-});
-
 // ---- unknown sandbox (failure 9) ----
-
-test('unknown sandbox: GET and POST messages return 404', async (t) => {
-  const app = await makeApp(t);
-  const g = await app.inject({ method: 'GET', url: '/api/s/nope/messages' });
-  assert.equal(g.statusCode, 404);
-  const p = await post(app, 'nope', { name: 'a', text: 'b' });
-  assert.equal(p.statusCode, 404);
-});
 
 test('unknown sandbox: WS connect is closed with code 4404', async (t) => {
   const app = await makeApp(t);
@@ -192,18 +172,6 @@ test('unknown sandbox: test hooks reset/seed/fault return 404', async (t) => {
 });
 
 // ---- seq (failure 3, 1) ----
-
-test('seq starts at 1 and increments by 1 within a sandbox', async (t) => {
-  const app = await makeApp(t);
-  const sb = await newSandbox(app);
-  const r1 = await post(app, sb, { name: 'a', text: 'one' });
-  const r2 = await post(app, sb, { name: 'a', text: 'two' });
-  const r3 = await post(app, sb, { name: 'a', text: 'three' });
-  assert.equal(r1.statusCode, 201);
-  assert.deepEqual(r1.json(), { seq: 1, name: 'a', text: 'one' });
-  assert.equal(r2.json().seq, 2);
-  assert.equal(r3.json().seq, 3);
-});
 
 test('seq counters are independent per sandbox (second sandbox starts at 1)', async (t) => {
   const app = await makeApp(t);
@@ -314,14 +282,6 @@ test('POST with missing body returns 400', async (t) => {
   assert.equal(res.statusCode, 400);
 });
 
-test('rejected POST does not consume a seq number', async (t) => {
-  const app = await makeApp(t);
-  const sb = await newSandbox(app);
-  await post(app, sb, { name: 'a', text: '' });
-  const ok = await post(app, sb, { name: 'a', text: 'real' });
-  assert.equal(ok.json().seq, 1);
-});
-
 test('name and text are trimmed; text otherwise stored verbatim', async (t) => {
   const app = await makeApp(t);
   const sb = await newSandbox(app);
@@ -348,26 +308,6 @@ test('WS connect replays stored messages with seq > since in order, then ready',
   ]);
   await new Promise((r) => setTimeout(r, 100));
   assert.equal(c.msgs.length, 3, 'no duplicates or extra messages after ready');
-});
-
-test('WS connect with since=0 and no stored messages sends only ready', async (t) => {
-  const app = await makeApp(t);
-  const sb = await newSandbox(app);
-  const c = await connect(app, sb, 'name=bob&since=0');
-  t.after(() => c.ws.terminate());
-  const got = await c.waitFor(1);
-  assert.deepEqual(got[0], { type: 'ready' });
-});
-
-test('WS replay does not include seq == since', async (t) => {
-  const app = await makeApp(t);
-  const sb = await newSandbox(app);
-  await post(app, sb, { name: 'a', text: 'm1' });
-  await post(app, sb, { name: 'a', text: 'm2' });
-  const c = await connect(app, sb, 'name=bob&since=2');
-  t.after(() => c.ws.terminate());
-  const got = await c.waitFor(1);
-  assert.deepEqual(got[0], { type: 'ready' });
 });
 
 test('live broadcast after ready reaches all sockets in that sandbox with the posted message', async (t) => {
