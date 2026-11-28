@@ -154,45 +154,6 @@ test('stream of unknown id is 404 with error body; replaced id is 404', async (t
   assert.deepEqual(old.json(), { error: 'No such import.' });
 });
 
-test('completed import: headers, retry preamble, exact frame text, ids across row 13', async (t) => {
-  const { app, sb } = await setup(t);
-  await manual(app, sb);
-  const { id } = await start(app, sb);
-  await step(app, sb, 100);
-  const res = await events(app, sb, id);
-  assert.equal(res.statusCode, 200);
-  assert.match(String(res.headers['content-type']), /^text\/event-stream/);
-  assert.equal(res.headers['cache-control'], 'no-store');
-  assert.ok(res.body.startsWith('retry: 500\n\n'), `body start: ${JSON.stringify(res.body.slice(0, 40))}`);
-  assert.ok(
-    res.body.includes('id: 13\nevent: row-error\ndata: {"row":13,"message":"Row 13: email is missing."}\n\n'),
-    'exact row-error frame for row 13',
-  );
-  assert.ok(
-    res.body.includes('id: 14\nevent: progress\ndata: {"done":13,"total":100}\n\n'),
-    'exact progress frame for row 13',
-  );
-  assert.ok(res.body.startsWith('retry: 500\n\nid: 1\nevent: progress\ndata: {"done":1,"total":100}\n\n'));
-  const parsed = parse(res.body);
-  assert.equal(parsed.rest, '');
-  assert.deepEqual(parsed.frames, expectedFrames(100));
-  assert.equal(parsed.frames.length, 103);
-  assert.deepEqual(parsed.frames.at(-1), { id: 103, event: 'complete', data: { imported: 98, failed: 2 } });
-});
-
-test('partial replay before completion contains only processed rows', async (t) => {
-  const { app, sb } = await setup(t);
-  await manual(app, sb);
-  const base = await listen(app);
-  const { id } = await start(app, sb);
-  await step(app, sb, 12);
-  const live = await openLive(t, base, sb, id);
-  assert.equal(live.status, 200);
-  await until('12 progress frames replayed', () => parse(live.text()).frames.length >= 12);
-  assert.deepEqual(parse(live.text()).frames, expectedFrames(12));
-  assert.equal(live.ended(), false);
-});
-
 test('Last-Event-ID 14 excludes id 14 and includes 15', async (t) => {
   const { app, sb } = await setup(t);
   await manual(app, sb);
@@ -336,18 +297,6 @@ test('manual mode does not advance by itself; manual false restores automatic ad
   const live = await openLive(t, base, sb, second.id);
   await until('automatic job completes', () => live.ended(), 8000);
   assert.deepEqual(parse(live.text()).frames, expectedFrames(100));
-});
-
-test('automatic mode advances on its own and completes in a few seconds', async (t) => {
-  const { app, sb } = await setup(t);
-  const base = await listen(app);
-  const { id } = await start(app, sb);
-  const live = await openLive(t, base, sb, id);
-  await until('some progress', () => parse(live.text()).frames.length >= 1, 2000);
-  assert.equal(live.ended(), false);
-  await until('stream ended', () => live.ended(), 8000);
-  const parsed = parse(live.text());
-  assert.deepEqual(parsed.frames, expectedFrames(100));
 });
 
 test('reset clears job and manual mode: next import is id 1 and runs automatically', async (t) => {

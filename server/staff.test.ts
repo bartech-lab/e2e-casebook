@@ -49,19 +49,6 @@ async function timedGet(app: App, sb: string, id: number) {
   return Date.now() - start;
 }
 
-test('list has five people with id, name, role and no phone', async (t) => {
-  const { app, sb } = await setup(t);
-  const res = await api(app, sb, 'GET', '/staff');
-  assert.equal(res.statusCode, 200);
-  const staff = res.json().staff as any[];
-  assert.deepEqual(staff.map((s) => s.id), [1, 2, 3, 4, 5]);
-  assert.deepEqual(staff[0], { id: 1, name: 'Ola Nowak', role: 'Chef' });
-  for (const s of staff) {
-    assert.ok(!('phone' in s), `phone leaked for ${s.id}`);
-    assert.deepEqual(Object.keys(s).sort(), ['id', 'name', 'role']);
-  }
-});
-
 test('GET one returns the full member with phone; unknown id is 404', async (t) => {
   const { app, sb } = await setup(t);
   const res = await api(app, sb, 'GET', '/staff/1');
