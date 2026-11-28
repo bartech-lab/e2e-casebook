@@ -6,7 +6,7 @@ The live demo sleeps when idle and can take about a minute to wake.
 
 ## 1. Forms and input
 
-Start with locators: labels, roles and form state. Practise them first in the bank's [Locators tab](https://bartech-lab.github.io/qa-interview-bank/#locators), on frozen copies of these pages.
+Start with locators: labels, roles and form state. Practise them first in the bank's [locator drill](https://bartech-lab.github.io/qa-interview-bank/#locators), on frozen copies of these pages.
 
 | Case | Live | Worked solution |
 |---|---|---|
