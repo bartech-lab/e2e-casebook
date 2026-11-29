@@ -6,7 +6,7 @@ services:
     region: frankfurt
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass  # deploy only after every CI check on the commit passed
     envVars:
       - key: TEST_HOOKS
         value: "1"
