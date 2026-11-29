@@ -14,8 +14,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
-  // CI: 2 workers already fill a 4-vCPU GitHub runner; 4 made each browser test slower and caused timeouts (qa-interview-bank, 2026-11-29).
-  workers: process.env.CI ? 2 : 8,
+  // No workers setting: Playwright uses half the logical cores, so each machine gets its own count (2 on a 4-vCPU GitHub runner,
+  // where more made tests slower; 8 on a 16-thread PC). Override with --workers=N.
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL, trace: 'retain-on-failure', actionTimeout: 10_000 },
   projects: (process.env.BROWSERS ?? 'chromium').split(',').map((name) => ({
