@@ -1,6 +1,6 @@
-export const WRAP = 500;
+const WRAP = 500;
 
-export type Summary = { value: number; wrapping: number; total: number };
+type Summary = { value: number; wrapping: number; total: number };
 
 export function summarize(amount: number, quantity: number, wrap: boolean): Summary {
   const value = amount * quantity;

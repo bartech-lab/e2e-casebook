@@ -1,6 +1,6 @@
 const KEY = 'e2e-casebook:theme';
 
-export type UiTheme = 'light' | 'dark';
+type UiTheme = 'light' | 'dark';
 
 // Storage can be blocked (privacy settings, the storage-full case); the theme then lasts for the page only.
 function read() {

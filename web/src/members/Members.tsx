@@ -8,7 +8,7 @@ const PAGES: Record<string, { title: string; text: string }> = {
   accounts: { title: 'Club accounts', text: 'Balance on 1 October: 12,400 PLN.' },
 };
 
-export function safeNext(next: string | null, sandbox: string) {
+function safeNext(next: string | null, sandbox: string) {
   const home = `/s/${sandbox}/members`;
   if (!next) return home;
   try {

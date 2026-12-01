@@ -11,7 +11,7 @@ const PEOPLE: Person[] = [
   { id: 5, name: 'Piotr Zieliński' },
 ];
 
-export const fold = (s: string) =>
+const fold = (s: string) =>
   s
     .toLowerCase()
     .replace(/ł/g, 'l')

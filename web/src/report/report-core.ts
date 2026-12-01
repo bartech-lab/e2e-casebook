@@ -1,10 +1,10 @@
 export const REGIONS = ['North', 'South', 'East', 'West'] as const;
 export const CHUNKS = 20;
-export const CHUNK_SIZE = 1_000_000;
+const CHUNK_SIZE = 1_000_000;
 
 export type Totals = { orders: number[]; cents: number[] };
 
-export function rng(seed: number) {
+function rng(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

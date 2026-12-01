@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchMessages, socketUrl, type Message } from './api.ts';
 import { lastSeq, mergeMessages } from './merge.ts';
 
-export type ConnectionState = 'connecting' | 'open' | 'closed' | 'gone';
+type ConnectionState = 'connecting' | 'open' | 'closed' | 'gone';
 
 const CLOSE_RESET = 4000;
 const CLOSE_UNKNOWN_SANDBOX = 4404;

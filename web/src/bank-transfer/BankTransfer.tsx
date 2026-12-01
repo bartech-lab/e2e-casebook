@@ -3,7 +3,7 @@ import { json } from '../http.ts';
 
 const LENGTH = 28;
 
-export function clean(raw: string) {
+function clean(raw: string) {
   let out = '';
   for (const ch of raw.toUpperCase()) {
     if (out.length === LENGTH) break;
@@ -12,10 +12,10 @@ export function clean(raw: string) {
   return out;
 }
 
-export const format = (compact: string) => compact.replace(/(.{4})(?=.)/g, '$1 ');
+const format = (compact: string) => compact.replace(/(.{4})(?=.)/g, '$1 ');
 const caretAfter = (count: number) => (count === 0 ? 0 : count + Math.floor((count - 1) / 4));
 
-export function validIban(compact: string) {
+function validIban(compact: string) {
   if (!/^PL\d{26}$/.test(compact)) return false;
   const moved = compact.slice(4) + compact.slice(0, 4);
   const digits = moved.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));

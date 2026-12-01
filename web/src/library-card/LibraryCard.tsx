@@ -8,7 +8,7 @@ const daysIn = (y: number, m: number) => new Date(y, m, 0).getDate();
 const pad = (n: number) => String(n).padStart(2, '0');
 const iso = (day: Day) => `${day.y}-${pad(day.m)}-${pad(day.d)}`;
 
-export function parseDate(text: string): Day | null {
+function parseDate(text: string): Day | null {
   const t = text.trim();
   let m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(t);
   const parts = m ? { d: Number(m[1]), m: Number(m[2]), y: Number(m[3]) } : null;
@@ -18,12 +18,12 @@ export function parseDate(text: string): Day | null {
   return day;
 }
 
-export function today(): Day {
+function today(): Day {
   const now = new Date();
   return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
 }
 
-export function ageOn(birth: Day, on: Day) {
+function ageOn(birth: Day, on: Day) {
   const before = on.m < birth.m || (on.m === birth.m && on.d < birth.d);
   return on.y - birth.y - (before ? 1 : 0);
 }

@@ -13,7 +13,7 @@ const LABELS: Record<Field, string> = {
   invoiceEmail: 'Invoice email',
 };
 
-export const normaliseVat = (v: string) => v.replace(/[\s-]/g, '').toUpperCase();
+const normaliseVat = (v: string) => v.replace(/[\s-]/g, '').toUpperCase();
 
 function check(field: Field, value: string): string | null {
   const v = value.trim();

@@ -17,7 +17,7 @@ function addMonths(d: string, n: number) {
   return fromMs(Date.UTC(y, m, Math.min(Number(d.slice(8, 10)), last)));
 }
 
-export function workingDays(start: string, end: string) {
+function workingDays(start: string, end: string) {
   let count = 0;
   for (let d = start; d <= end; d = addDays(d, 1)) if (weekday(d) !== 0 && weekday(d) !== 6 && !HOLIDAYS.includes(d)) count++;
   return count;

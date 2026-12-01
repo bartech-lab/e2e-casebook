@@ -1,4 +1,4 @@
-export type Locker = { id: string; street: string; metres: number; full: boolean };
+type Locker = { id: string; street: string; metres: number; full: boolean };
 
 export const LOCKERS: Locker[] = [
   { id: 'KRA01M', street: 'Długa 5', metres: 350, full: false },

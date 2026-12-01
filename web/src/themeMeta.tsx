@@ -3,7 +3,7 @@ import {
   TextCursorInput, Timer, WifiOff, type LucideIcon,
 } from 'lucide-react';
 
-export const THEME_META: Record<string, { icon: LucideIcon; blurb: string }> = {
+const THEME_META: Record<string, { icon: LucideIcon; blurb: string }> = {
   'Realtime and multi-user': { icon: Radio, blurb: 'Two browsers, sockets, replay after reconnect' },
   'Async, races and network': { icon: Timer, blurb: 'Out-of-order responses, retries, slow servers' },
   'Time, dates and locales': { icon: CalendarClock, blurb: 'Time zones, DST, plurals, formats' },
@@ -18,7 +18,7 @@ export const THEME_META: Record<string, { icon: LucideIcon; blurb: string }> = {
   'Test environments': { icon: FlaskConical, blurb: 'Shared data, flags, isolation' },
 };
 
-export const OTHER = { icon: LayoutGrid, blurb: '' };
+const OTHER = { icon: LayoutGrid, blurb: '' };
 export const themeMeta = (theme: string) => THEME_META[theme] ?? OTHER;
 
 export const GitHubMark = () => (
