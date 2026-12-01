@@ -31,7 +31,6 @@ export function Landing() {
   const [filter, setFilter] = useState(SOLVED);
   const [query, setQuery] = useState('');
   const search = useRef<HTMLInputElement>(null);
-  const catalogue = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -153,7 +152,7 @@ export function Landing() {
         </ol>
       </section>
 
-      <section className="catalogue" id="cases" ref={catalogue} aria-labelledby="catalogue-title">
+      <section className="catalogue" id="cases" aria-labelledby="catalogue-title">
         <div className="catalogue-head">
           <h2 id="catalogue-title">What do you want to test?</h2>
           <label className="search">

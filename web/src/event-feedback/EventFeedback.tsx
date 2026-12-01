@@ -1,8 +1,7 @@
-import { createElement, useRef, useState, type FormEvent } from 'react';
+import { createElement, useState, type FormEvent } from 'react';
 import './starRating.ts';
 
 export function EventFeedback({ sandbox }: { sandbox: string }) {
-  const form = useRef<HTMLFormElement>(null);
   const [closed, setClosed] = useState(false);
   const [error, setError] = useState('');
   const [thanks, setThanks] = useState('');
@@ -34,7 +33,7 @@ export function EventFeedback({ sandbox }: { sandbox: string }) {
       <label>
         <input type="checkbox" checked={closed} onChange={(e) => setClosed(e.target.checked)} /> Feedback closed (organisers only)
       </label>
-      <form ref={form} className="event-form" onSubmit={(e) => void submit(e)} noValidate aria-label="Event feedback">
+      <form className="event-form" onSubmit={(e) => void submit(e)} noValidate aria-label="Event feedback">
         <fieldset disabled={closed}>
           <label>
             Your name <input name="name" required />

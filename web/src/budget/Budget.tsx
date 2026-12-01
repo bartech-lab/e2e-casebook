@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { pln } from '../shop/Shop.tsx';
-import { addTo, bars, CATEGORIES, EMPTY, removeFrom, type Category } from './totals.ts';
+import { addTo, bars, CATEGORIES, EMPTY, type Category } from './totals.ts';
 
 type Expense = { id: number; category: Category; grosze: number };
 
@@ -14,7 +14,7 @@ function parseAmount(text: string): number | null {
 
 export function Budget() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
-  const [totals, setTotals] = useState(EMPTY);
+  const totals = useMemo(() => expenses.reduce((t, x) => addTo(t, x.category, x.grosze), EMPTY), [expenses]);
   const [category, setCategory] = useState<Category>('Food');
   const [amount, setAmount] = useState('');
   const [invalid, setInvalid] = useState(false);
@@ -51,13 +51,11 @@ export function Budget() {
     }
     setInvalid(false);
     setExpenses((xs) => [...xs, { id: nextId.current++, category, grosze }]);
-    setTotals((t) => addTo(t, category, grosze));
     setAmount('');
   }
 
   function remove(x: Expense) {
     setExpenses((xs) => xs.filter((y) => y.id !== x.id));
-    setTotals((t) => removeFrom(t, x.category, x.grosze));
   }
 
   return (

@@ -17,7 +17,7 @@ function describe(raw: string) {
     shown: escapeMarks(raw),
     safe: clean,
     type: dot > 0 ? clean.slice(dot + 1).toUpperCase() : 'none',
-    marked: new RegExp(MARKS.source).test(raw),
+    marked: clean !== raw,
   };
 }
 

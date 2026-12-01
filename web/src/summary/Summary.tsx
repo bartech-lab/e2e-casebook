@@ -22,7 +22,7 @@ export function Summary({ sandbox }: { sandbox: string }) {
       html.lang = 'en';
       html.dir = 'ltr';
     };
-  }, [lang, rtl]);
+  }, [lang]);
 
   function choose(next: Lang) {
     localStorage.setItem(key(sandbox), next);

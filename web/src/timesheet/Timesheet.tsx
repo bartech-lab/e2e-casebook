@@ -34,15 +34,14 @@ export function Timesheet() {
     setActive({ r: Math.max(0, Math.min(DAYS.length - 1, r)), c: Math.max(0, Math.min(COLS.length - 1, c)) });
   }
 
-  function commit(move: boolean) {
+  function commit() {
     const n = Number(editing);
     if (editing === null) return;
     if (editing.trim() === '' || !Number.isInteger(n) || n < 0 || n > 24) return setError('Enter whole hours from 0 to 24.');
     setHours(hours.map((row, r) => (r === active.r ? row.map((h, c) => (c === active.c ? n : h)) : row)));
     setEditing(null);
     setError('');
-    moved.current = true;
-    if (move) go(active.r + 1, active.c);
+    go(active.r + 1, active.c);
   }
 
   function onKey(e: KeyboardEvent) {
@@ -50,7 +49,7 @@ export function Timesheet() {
     if (editing !== null) {
       if (e.key === 'Enter') {
         e.preventDefault();
-        commit(true);
+        commit();
       } else if (e.key === 'Escape') {
         e.preventDefault();
         setEditing(null);
