@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Tokens = { access: string; refresh: string };
 const PANELS = [
@@ -16,11 +17,7 @@ export function TeamOverview({ sandbox }: { sandbox: string }) {
   const [ended, setEnded] = useState(false);
 
   async function renew() {
-    const res = await fetch(`${api}/team-auth/refresh`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ refresh: tokens.current?.refresh }),
-    });
+    const res = await fetch(`${api}/team-auth/refresh`, sendJson('POST', { refresh: tokens.current?.refresh }));
     if (!res.ok) throw new SessionEnded();
     tokens.current = (await res.json()) as Tokens;
   }

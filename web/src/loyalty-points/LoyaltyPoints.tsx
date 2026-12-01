@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Partner = { token: string; partner: string };
 const REWARDS = [
@@ -37,7 +37,7 @@ export function LoyaltyPoints({ sandbox }: { sandbox: string }) {
 
   async function redeem(reward: (typeof REWARDS)[number]) {
     setMessage('');
-    const done = await call('/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reward: reward.id }) });
+    const done = await call('/redeem', sendJson('POST', { reward: reward.id }));
     if (done) setMessage(`Enjoy ${reward.name.toLowerCase()}!`);
   }
 

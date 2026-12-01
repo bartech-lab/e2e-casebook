@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 const ROW = 40;
 const EDGE = 40;
@@ -64,11 +64,7 @@ export function RunningOrder({ sandbox }: { sandbox: string }) {
     next.splice(at, 0, d.act);
     setActs(next);
     setMessage(`${d.act} is now number ${at + 1} of ${next.length}.`);
-    void fetch(`/api/s/${sandbox}/running-order`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ acts: next }),
-    });
+    void fetch(`/api/s/${sandbox}/running-order`, sendJson('PUT', { acts: next }));
   }
 
   useEffect(() => {

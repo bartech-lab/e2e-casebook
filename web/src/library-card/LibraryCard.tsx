@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Day = { y: number; m: number; d: number };
 const ADULT = 16;
@@ -53,11 +54,7 @@ export function LibraryCard({ sandbox }: { sandbox: string }) {
     if (found.date || found.parent) return;
     const body: { birthDate: string; parentEmail?: string } = { birthDate: iso(known!) };
     if (child) body.parentEmail = parentEmail.trim();
-    const res = await fetch(`/api/s/${sandbox}/library-cards`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
+    const res = await fetch(`/api/s/${sandbox}/library-cards`, sendJson('POST', body));
     setStatus(res.ok ? 'Application sent.' : 'Could not send. Try again.');
   }
 

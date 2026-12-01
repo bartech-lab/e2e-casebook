@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Recipe = { id: string; title: string; minutes: number };
 
@@ -60,11 +61,7 @@ function EditorForm({ base, recipe, onDone, onStatus }: { base: string; recipe: 
   async function save(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const res = await fetch(`${base}/recipes/${recipe.id}`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ title, minutes: Number(minutes) }),
-    }).catch(() => null);
+    const res = await fetch(`${base}/recipes/${recipe.id}`, sendJson('PUT', { title, minutes: Number(minutes) })).catch(() => null);
     setBusy(false);
     if (!res || !res.ok) {
       onStatus('Could not save. Try again.');

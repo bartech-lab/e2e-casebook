@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Buyer = 'person' | 'company';
 type Field = 'name' | 'email' | 'companyName' | 'vatNumber' | 'invoiceEmail';
@@ -50,11 +51,7 @@ export function BillingDetails({ sandbox }: { sandbox: string }) {
     }
     const body: Record<string, string> = { buyer };
     for (const f of shown) body[f] = f === 'vatNumber' ? normaliseVat(values[f]) : values[f].trim();
-    const res = await fetch(`/api/s/${sandbox}/billing`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
+    const res = await fetch(`/api/s/${sandbox}/billing`, sendJson('PUT', body));
     setStatus(res.ok ? 'Billing details saved.' : 'Could not save. Try again.');
   }
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Song = { id: number; title: string; others: number; liked: boolean };
 type Saved = { liked: boolean; likes: number };
@@ -27,11 +27,7 @@ export function Favourites({ sandbox }: { sandbox: string }) {
     try {
       for (;;) {
         const want = desired.current.get(id)!;
-        const res = await fetch(`/api/s/${sandbox}/songs/${id}/like`, {
-          method: 'PUT',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ liked: want }),
-        });
+        const res = await fetch(`/api/s/${sandbox}/songs/${id}/like`, sendJson('PUT', { liked: want }));
         const saved = await json<Saved>(res);
         confirmed.current.set(id, saved.liked);
         if (desired.current.get(id) === want) break;

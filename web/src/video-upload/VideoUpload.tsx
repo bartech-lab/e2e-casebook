@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 const PART = 1024 * 1024;
 const MB = (n: number) => (n / PART).toFixed(1);
@@ -47,7 +47,7 @@ export function VideoUpload({ sandbox }: { sandbox: string }) {
     let offset = id ? await serverOffset(id) : null;
     if (offset === null) {
       ({ id, offset } = await json<{ id: string; offset: number }>(
-        await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: file.name, size: file.size }) }),
+        await fetch(api, sendJson('POST', { name: file.name, size: file.size })),
       ));
       remember(key, id!);
     }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Message = { id: number; name: string; text: string };
 const SIGNAL_EVERY_MS = 1000;
@@ -25,11 +26,7 @@ export function StudyGroup({ sandbox, name }: { sandbox: string; name: string })
   }, [sandbox, name]);
 
   const post = (path: string, body: object) =>
-    fetch(`/api/s/${sandbox}/study-group/${path}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
+    fetch(`/api/s/${sandbox}/study-group/${path}`, sendJson('POST', body));
 
   function onChange(value: string) {
     setText(value);

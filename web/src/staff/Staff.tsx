@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Member = { id: number; name: string; role: string };
 type Details = Member & { phone: string };
@@ -61,11 +61,7 @@ function EditMember({ sandbox, id, count, onNext, onClose, onSaved }: { sandbox:
     e.preventDefault();
     if (!member) return;
     const form = new FormData(e.currentTarget);
-    const res = await fetch(`/api/s/${sandbox}/staff/${id}`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name: form.get('name'), role: form.get('role'), phone: form.get('phone') }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/staff/${id}`, sendJson('PUT', { name: form.get('name'), role: form.get('role'), phone: form.get('phone') }));
     if (!res.ok) {
       setError(((await res.json()) as { error: string }).error);
       return;

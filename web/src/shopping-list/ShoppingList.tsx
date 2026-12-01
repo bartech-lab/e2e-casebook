@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Item = { key: string; id: string | null; name: string; done: boolean };
 type Op = { kind: 'done'; done: boolean } | { kind: 'remove' };
@@ -24,7 +25,7 @@ export function ShoppingList({ sandbox }: { sandbox: string }) {
 
   async function send(id: string, op: Op) {
     if (op.kind === 'remove') await fetch(`${base}/shopping/${id}`, { method: 'DELETE' });
-    else await fetch(`${base}/shopping/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ done: op.done }) });
+    else await fetch(`${base}/shopping/${id}`, sendJson('PATCH', { done: op.done }));
   }
 
   function change(key: string, op: Op) {
@@ -45,11 +46,7 @@ export function ShoppingList({ sandbox }: { sandbox: string }) {
     setName('');
     const key = `new-${++counter}`;
     setItems((l) => [...l, { key, id: null, name: text, done: false }]);
-    const created = fetch(`${base}/shopping`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name: text }),
-    })
+    const created = fetch(`${base}/shopping`, sendJson('POST', { name: text }))
       .then(async (res) => (res.ok ? ((await res.json()) as { id: string }).id : null))
       .catch(() => null)
       .then((id) => {

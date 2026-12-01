@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Photo = { path: string; size: number };
 const IMAGE = /\.(jpe?g|png|gif|webp|heic)$/i;
@@ -35,7 +36,7 @@ export function FolderUpload({ sandbox }: { sandbox: string }) {
   }
 
   async function upload() {
-    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ photos: chosen }) });
+    const res = await fetch(url, sendJson('POST', { photos: chosen }));
     if (!res.ok) return setMessage('Upload failed.');
     setAlbum(((await res.json()) as { photos: Photo[] }).photos);
     setChosen([]);

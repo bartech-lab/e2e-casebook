@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Order = { id: string; quantity: number };
 type Gig = { left: number; orders: Order[] };
@@ -34,7 +35,7 @@ export function GigTickets({ sandbox }: { sandbox: string }) {
   async function pay() {
     setPaying(true);
     setError('');
-    const res = await fetch(`${url}/buy`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ quantity }) });
+    const res = await fetch(`${url}/buy`, sendJson('POST', { quantity }));
     const body = (await res.json()) as { order?: Order; left?: number; error?: string };
     if (!res.ok || !body.order) {
       setPaying(false);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Search = { id: number; name: string };
 
@@ -19,7 +20,7 @@ export function SavedSearches({ sandbox }: { sandbox: string }) {
 
   async function create(name?: string) {
     setBusy(true);
-    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(name ? { name } : {}) });
+    const res = await fetch(url, sendJson('POST', name ? { name } : {}));
     const search = (await res.json()) as Search;
     setSearches((cur) => [...(cur ?? []), search]);
     setBusy(false);

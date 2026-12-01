@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Field = 'givenName' | 'familyName' | 'email' | 'tel' | 'postalCode' | 'city' | 'street';
 type Values = Record<Field, string>;
@@ -60,11 +60,7 @@ export function TicketContact({ sandbox }: { sandbox: string }) {
     setErrors(found);
     if (Object.keys(found).length) return;
     const body = Object.fromEntries(FIELDS.map((f) => [f.name, f.name === 'postalCode' ? values.postalCode.trim().replace(/^(\d{2})(\d{3})$/, '$1-$2') : values[f.name].trim()]));
-    const res = await fetch(`/api/s/${sandbox}/ticket-contacts`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
+    const res = await fetch(`/api/s/${sandbox}/ticket-contacts`, sendJson('POST', body));
     setStatus(res.ok ? `Details saved for ${values.givenName.trim()}.` : 'Could not save. Try again.');
   }
 

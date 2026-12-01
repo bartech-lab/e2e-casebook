@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Account = { account: string; photos: string[] };
 type Status =
@@ -28,11 +28,7 @@ export function Prints({ sandbox }: { sandbox: string }) {
         return;
       }
       setStatus({ kind: 'waiting' });
-      void fetch(`/api/s/${sandbox}/cloudpix/token`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code: e.data.code }),
-      })
+      void fetch(`/api/s/${sandbox}/cloudpix/token`, sendJson('POST', { code: e.data.code }))
         .then((r) => json<Account>(r))
         .then((account) => setStatus({ kind: 'connected', account }))
         .catch(() => setStatus({ kind: 'error', text: 'Could not connect to CloudPix. Try again.' }));

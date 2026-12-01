@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 const LENGTH = 28;
 
@@ -65,11 +65,7 @@ export function BankTransfer({ sandbox }: { sandbox: string }) {
       box.current?.focus();
       return;
     }
-    const res = await fetch(`/api/s/${sandbox}/transfers`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ account }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/transfers`, sendJson('POST', { account }));
     await json(res);
     setStatus(`Transfer to ${account.slice(0, 4)}…${account.slice(-4)} sent.`);
   }

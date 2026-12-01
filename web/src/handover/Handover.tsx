@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Person = { id: number; name: string };
 type Open = { start: number; query: string; active: number };
@@ -78,11 +79,7 @@ export function Handover({ sandbox }: { sandbox: string }) {
     e.preventDefault();
     if (!text.trim()) return;
     const mentions = chosen.filter((p) => text.includes(`@${p.name}`)).map((p) => p.id);
-    const res = await fetch(`/api/s/${sandbox}/handover`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text, mentions }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/handover`, sendJson('POST', { text, mentions }));
     if (!res.ok) return setStatus('Could not send. Try again.');
     setText('');
     setChosen([]);

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 const CURRENCIES = ['PLN', 'JPY', 'BHD'] as const;
 type Currency = (typeof CURRENCIES)[number];
@@ -42,11 +43,7 @@ export function TravelWallet({ sandbox }: { sandbox: string }) {
       return;
     }
     setError('');
-    const res = await fetch(`/api/s/${sandbox}/wallet/add`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ currency, minor }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/wallet/add`, sendJson('POST', { currency, minor }));
     if (!res.ok) {
       setStatus('Could not add the money. Try again.');
       return;

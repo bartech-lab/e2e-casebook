@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Notice = { id: number; title: string; body: string; read: boolean };
 const DWELL_MS = 1000;
@@ -27,11 +27,7 @@ export function NoticeBoard({ sandbox }: { sandbox: string }) {
       if (sent.current.has(id)) return;
       sent.current.add(id);
       setNotices((cur) => cur && cur.map((n) => (n.id === id ? { ...n, read: true } : n)));
-      void fetch(`/api/s/${sandbox}/notices/read`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ids: [id] }),
-      });
+      void fetch(`/api/s/${sandbox}/notices/read`, sendJson('POST', { ids: [id] }));
     };
     const io = new IntersectionObserver(
       (entries) => {

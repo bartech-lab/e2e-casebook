@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { sendJson } from '../http.ts';
 
 type Session = { token: string; email: string };
 const BOOKS = ['Solaris, Stanisław Lem', 'Flights, Olga Tokarczuk', 'The Doll, Bolesław Prus'];
@@ -52,11 +53,7 @@ export function ReadingList({ sandbox }: { sandbox: string }) {
   async function signIn(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    const res = await fetch(`${api}/login`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: form.get('email'), password: form.get('password') }),
-    });
+    const res = await fetch(`${api}/login`, sendJson('POST', { email: form.get('email'), password: form.get('password') }));
     if (!res.ok) return setError('Wrong email or password.');
     const next = (await res.json()) as Session;
     await idb(dbName, 'readwrite', (s) => s.put(next, 'current'));

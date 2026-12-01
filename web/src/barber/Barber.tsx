@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Slot = { id: string; label: string; state: 'free' | 'held' | 'mine' | 'booked' | 'mine-booked'; expiresAt?: number };
 type Hold = { slot: string; expiresAt: number };
@@ -59,11 +59,7 @@ export function Barber({ sandbox, name }: { sandbox: string; name: string }) {
 
   async function choose(slot: Slot) {
     setMessage('');
-    const res = await fetch(`/api/s/${sandbox}/barber/holds`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name, slot: slot.id }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/barber/holds`, sendJson('POST', { name, slot: slot.id }));
     changedAt.current = ++requests.current;
     if (res.status === 409) {
       setMessage('Someone just took that time.');
@@ -77,11 +73,7 @@ export function Barber({ sandbox, name }: { sandbox: string; name: string }) {
 
   async function confirm() {
     if (!hold) return;
-    const res = await fetch(`/api/s/${sandbox}/barber/bookings`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name, slot: hold.slot }),
-    });
+    const res = await fetch(`/api/s/${sandbox}/barber/bookings`, sendJson('POST', { name, slot: hold.slot }));
     changedAt.current = ++requests.current;
     const label = slots?.find((s) => s.id === hold.slot)?.label;
     if (res.ok) {

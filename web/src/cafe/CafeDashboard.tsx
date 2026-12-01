@@ -1,5 +1,5 @@
 import { Component, useEffect, useState, type ReactNode } from 'react';
-import { json } from '../http.ts';
+import { json, sendJson } from '../http.ts';
 
 type Report = (message: string) => void;
 
@@ -51,11 +51,7 @@ function Stock({ sandbox, report }: { sandbox: string; report: Report }) {
   async function reorder(name: string) {
     setNote('');
     try {
-      const res = await fetch(`/api/s/${sandbox}/cafe/reorders`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name }),
-      });
+      const res = await fetch(`/api/s/${sandbox}/cafe/reorders`, sendJson('POST', { name }));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setNote(`${name} reordered.`);
     } catch {
@@ -84,7 +80,7 @@ function Stock({ sandbox, report }: { sandbox: string; report: Report }) {
 
 export function CafeDashboard({ sandbox }: { sandbox: string }) {
   const report: Report = (message) =>
-    void fetch(`/api/s/${sandbox}/client-errors`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message }) });
+    void fetch(`/api/s/${sandbox}/client-errors`, sendJson('POST', { message }));
 
   return (
     <section>

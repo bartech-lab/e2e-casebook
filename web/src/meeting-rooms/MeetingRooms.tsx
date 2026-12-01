@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Slot = { time: string; booked: boolean };
 
@@ -37,11 +38,7 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
     setStatus(`Booking ${time}…`);
     let id: string;
     try {
-      const res = await fetch(`${base}/room-bookings`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ time }),
-      });
+      const res = await fetch(`${base}/room-bookings`, sendJson('POST', { time }));
       if (!res.ok) {
         setStatus(res.status === 409 ? `${time} is already taken.` : 'Could not book the room. Nothing was booked.');
         setBusy(false);

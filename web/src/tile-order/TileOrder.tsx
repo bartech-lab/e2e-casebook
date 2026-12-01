@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Line = { tile: string; qty: number };
 const TILES = [
@@ -37,11 +38,7 @@ export function TileOrder({ sandbox }: { sandbox: string }) {
     if (sending || !lines.length) return;
     setSending(true);
     try {
-      const res = await fetch(`/api/s/${sandbox}/tile-orders`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lines }),
-      });
+      const res = await fetch(`/api/s/${sandbox}/tile-orders`, sendJson('POST', { lines }));
       if (!res.ok) throw new Error();
       const order = (await res.json()) as { id: number };
       update([]);
