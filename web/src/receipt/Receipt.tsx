@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { pln } from '../shop/Shop.tsx';
 
 const LINES: [string, number][] = [
   ['Bread', 650],
@@ -7,8 +8,6 @@ const LINES: [string, number][] = [
   ['Coffee beans', 5990],
   ['Gift card GC7F3K9Q2M8X4R1T6V5W2Y8Z0N4P', 10000],
 ];
-
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function Receipt() {
   const [dark, setDark] = useState(false);

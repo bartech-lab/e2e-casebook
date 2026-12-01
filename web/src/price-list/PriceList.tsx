@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { json } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Item = { sku: string; name: string; price: number };
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 const hhmm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
 
 export function PriceList({ sandbox }: { sandbox: string }) {

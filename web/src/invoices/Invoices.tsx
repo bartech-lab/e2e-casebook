@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { json } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Invoice = { number: string; date: string; customer: string; total: number };
-
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function Invoices({ sandbox }: { sandbox: string }) {
   const url = `/api/s/${sandbox}/invoices`;

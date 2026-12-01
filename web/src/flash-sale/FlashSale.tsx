@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { HttpError, json } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Sale = { price: number; endsAt: string; now: string };
 const TICK_MS = 250;
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 const two = (n: number) => String(n).padStart(2, '0');
 
 function clock(ms: number) {

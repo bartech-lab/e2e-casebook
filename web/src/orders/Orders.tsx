@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { json } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Order = { number: number; customer: string; total: number; date: string };
 type Column = 'number' | 'customer' | 'total' | 'date';
@@ -12,7 +13,6 @@ const COLUMNS: [Column, string][] = [
   ['total', 'Total'],
   ['date', 'Date'],
 ];
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function Orders({ sandbox }: { sandbox: string }) {
   const [sort, setSort] = useState<{ column: Column; dir: 'asc' | 'desc' }>({ column: 'number', dir: 'asc' });

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { HttpError, json, sendJson } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Wallet = { balance: number; topups: { amount: number; last4: string }[] };
 
 const AMOUNTS = [1000, 2000, 5000];
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function TopUp({ sandbox }: { sandbox: string }) {
   const client = useQueryClient();

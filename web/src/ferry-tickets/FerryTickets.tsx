@@ -1,9 +1,8 @@
 import { useState } from 'react';
+import { pln } from '../shop/Shop.tsx';
 
 const PRICES = { adult: 3200, child: 3200 };
 const MAX_PASSENGERS = 9;
-
-const pln = (grosz: number) => `${(grosz / 100).toFixed(2)} PLN`;
 
 function total(adults: number, children: number) {
   const full = adults * PRICES.adult + children * PRICES.child;

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { pln } from '../shop/Shop.tsx';
 
 const FARE = 4900;
 const EXTRAS = [
@@ -6,7 +7,6 @@ const EXTRAS = [
   { id: 'insurance', label: 'Add travel insurance', price: 900 },
 ] as const;
 type ExtraId = (typeof EXTRAS)[number]['id'];
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function TrainTicket() {
   const [step, setStep] = useState<'journey' | 'extras' | 'pay' | 'done'>('journey');

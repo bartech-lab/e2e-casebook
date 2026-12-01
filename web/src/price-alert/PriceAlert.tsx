@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { json, sendJson } from '../http.ts';
+import { pln } from '../shop/Shop.tsx';
 
 type Alert = { price: number; on: boolean };
 const POLL_MS = 2000;
-const pln = (grosze: number) => `${(grosze / 100).toFixed(2)} PLN`;
 
 export function PriceAlert({ sandbox }: { sandbox: string }) {
   const base = `/api/s/${sandbox}/price-alert`;
