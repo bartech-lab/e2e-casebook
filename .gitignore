@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.db
+/test-results/
 e2e/test-results/
 e2e/playwright-report/
 solutions/test-results/
