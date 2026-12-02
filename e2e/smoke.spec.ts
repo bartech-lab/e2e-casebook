@@ -1,14 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { PAGES } from '../web/src/sandbox/pages.ts';
 
-const shell = readFileSync(new URL('../web/src/sandbox/SandboxShell.tsx', import.meta.url), 'utf8');
-const pages = [...new Set([...shell.matchAll(/page === '([a-z0-9-]+)'/g)].map((m) => m[1]!))];
-
-test('the shell lists every page', () => {
-  expect(pages.length).toBeGreaterThan(150);
-});
-
-for (const name of pages) {
+for (const { path: name } of PAGES) {
   test(`${name} opens without errors`, async ({ page, request }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

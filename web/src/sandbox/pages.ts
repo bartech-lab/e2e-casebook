@@ -1,7 +1,9 @@
+type Page = { path: string; label: string; blurb?: string };
+
 // Every page in the sandbox navigation, in its original order. The links' accessible names are
 // part of the test contract: specs click them by name, so never rename one. The blurb follows the
 // page's link on the sandbox home page; Mail has none because it shares Account's line.
-export const PAGES: readonly { path: string; label: string; blurb?: string }[] = [
+const LIST = [
   { path: "chat", label: "Chat", blurb: "two users, live messages, reconnects." },
   { path: "board", label: "Board", blurb: "move cards between columns; edit a card while someone else does." },
   { path: "exports", label: "Exports", blurb: "a background export with progress, cancel, and retry." },
@@ -196,4 +198,7 @@ export const PAGES: readonly { path: string; label: string; blurb?: string }[] =
   { path: "sms-reminders", label: "Appointment reminders", blurb: "an SMS that counts characters the way phone networks do." },
   { path: "parcel-lockers", label: "Parcel lockers", blurb: "choosing where a parcel goes, nearest first." },
   { path: "ferry-tickets", label: "Ferry tickets", blurb: "adult and child fares with a family discount." },
-];
+] as const satisfies readonly Page[];
+
+export const PAGES: readonly Page[] = LIST;
+export type PagePath = (typeof LIST)[number]['path'];
