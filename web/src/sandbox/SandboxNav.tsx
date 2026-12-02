@@ -12,7 +12,11 @@ const GROUPS = [...THEMES, MORE]
   .map((theme) => ({ theme, pages: PAGES.filter((p) => (casesOnPage(p.path)[0]?.theme ?? MORE) === theme) }))
   .filter((g) => g.pages.length > 0);
 
-const section = (path: string) => path.split('/')[0];
+// A card's editor (cards/<id>) belongs to the Board page.
+const section = (path: string) => {
+  const first = path.split('/')[0];
+  return first === 'cards' ? 'board' : first;
+};
 
 // Specs click these links by name inside navigation "Sandbox"; keep every link in the DOM and visible.
 export function SandboxNav({ sandbox, page, name }: { sandbox: string; page: string; name: string }) {

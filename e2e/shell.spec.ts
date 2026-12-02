@@ -61,3 +61,13 @@ test('Jump to a case finds a case by number and topic, and goes there', async ({
   await expect(finder).toBeHidden();
   expect(await nav.getByRole('link').count()).toBe(linksBefore);
 });
+
+test("a card's page marks Board as the current page and shows the board's cases", async ({ page, request }) => {
+  const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
+  const { cards } = (await (await request.get(`/api/s/${id}/cards`)).json()) as { cards: { id: number }[] };
+  await page.goto(`/s/${id}/cards/${cards[0]!.id}`);
+  await join(page);
+  const nav = page.getByRole('navigation', { name: 'Sandbox', exact: true });
+  await expect(nav.getByRole('link', { name: 'Board', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Requirements for case 2', exact: true })).toBeVisible();
+});
