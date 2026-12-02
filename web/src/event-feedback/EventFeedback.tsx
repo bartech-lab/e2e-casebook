@@ -1,5 +1,6 @@
 import { createElement, useState, type FormEvent } from 'react';
 import './starRating.ts';
+import { sendJson } from '../http.ts';
 
 export function EventFeedback({ sandbox }: { sandbox: string }) {
   const [closed, setClosed] = useState(false);
@@ -15,11 +16,7 @@ export function EventFeedback({ sandbox }: { sandbox: string }) {
       return;
     }
     setError('');
-    const res = await fetch(`/api/s/${sandbox}/event-feedback`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(f))),
-    });
+    const res = await fetch(`/api/s/${sandbox}/event-feedback`, sendJson('POST', Object.fromEntries(new FormData(f))));
     const body = (await res.json()) as { rating?: number; error?: string };
     if (!res.ok) return setError(body.error ?? 'Could not send.');
     setThanks(`Thank you. Your rating of ${body.rating} was saved.`);

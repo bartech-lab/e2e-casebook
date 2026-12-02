@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 type Message = { who: 'You' | 'Assistant'; text: string; state?: 'answering' | 'done' | 'stopped' | 'failed' };
 const CONVERSATIONS = ['Trip planning', 'Recipes', 'Taxes'];
@@ -36,12 +37,7 @@ export function Assistant({ sandbox }: { sandbox: string }) {
     setMessages((cur) => ({ ...cur, [conv]: [...cur[conv]!, { who: 'You', text: question }, { who: 'Assistant', text: '', state: 'answering' }] }));
     let end: Message['state'] = 'done';
     try {
-      const res = await fetch(`/api/s/${sandbox}/assistant/ask`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question }),
-        signal: controller.signal,
-      });
+      const res = await fetch(`/api/s/${sandbox}/assistant/ask`, { ...sendJson('POST', { question }), signal: controller.signal });
       if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
       const reader = res.body.getReader();
       const decoder = new TextDecoder();

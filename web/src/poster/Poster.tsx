@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { sendJson } from '../http.ts';
 
 const MAX = 48;
 const MIN = 16;
@@ -23,9 +24,7 @@ export function Poster({ sandbox }: { sandbox: string }) {
   useEffect(() => {
     const report = (e: ErrorEvent) => {
       void fetch(`/api/s/${sandbox}/client-errors`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ message: String(e.message || e.error || 'Unknown error') }),
+        ...sendJson('POST', { message: String(e.message || e.error || 'Unknown error') }),
         keepalive: true,
       });
     };
