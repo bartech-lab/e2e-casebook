@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { CardEditor } from '../board/CardEditor.tsx';
-import { fetchSandbox } from '../chat/api.ts';
 import { Booking, type BookingStep } from '../booking/Booking.tsx';
 import { Reviews } from '../shop/Reviews.tsx';
 import { Split } from '../shop/Split.tsx';
 import { HttpError } from '../http.ts';
 import { Link } from '../router.tsx';
+import { fetchSandbox } from './api.ts';
 import { PAGES } from './pages.ts';
 import { ROUTES } from './routes.tsx';
 import { SandboxNav } from './SandboxNav.tsx';

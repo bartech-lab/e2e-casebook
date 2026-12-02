@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { ArrowRight, ArrowUpRight, BookOpen, Bug, Search, Sparkles, Target, Trophy } from 'lucide-react';
 import { navigate } from './router.tsx';
-import { createSandbox } from './chat/api.ts';
+import { createSandbox } from './sandbox/api.ts';
 import { ThemeToggle } from './ThemeToggle.tsx';
 import { GitHubMark, LogoMark, themeMeta } from './themeMeta.tsx';
 import { BENCHMARK_URL, CASES, REPO_URL, SOLUTIONS_URL, THEMES, docUrl, solutionUrl, type Case } from './cases.ts';
