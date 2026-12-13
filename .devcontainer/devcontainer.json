@@ -4,7 +4,7 @@
   // Keep the image tag equal to @playwright/test in package-lock.json and in solutions/package-lock.json (solutions/ has its own
   // package). Each browser install is then a no-op; it downloads only after one of them is bumped.
   "name": "e2e-casebook",
-  "image": "mcr.microsoft.com/playwright:v1.65.1-noble",
+  "image": "mcr.microsoft.com/playwright:v1.66.0-noble",
   "postCreateCommand": "npm ci && npx playwright install chromium && cd solutions && npm ci && npx playwright install chromium",
   // An SSH server lets `gh codespace ssh` run a test in a Codespace from a terminal.
   "features": { "ghcr.io/devcontainers/features/sshd:1": {} },
