@@ -8,9 +8,9 @@ case hides a detail that makes the obvious test miss a broken requirement.
 
 Bring your own framework: Playwright, Cypress, WebdriverIO, or anything that drives a browser.
 
-[![The e2e-casebook landing page](docs/landing.png)](https://e2e-proving-ground.onrender.com)
+[![The e2e-casebook landing page](docs/landing.png)](https://e2e-casebook.onrender.com)
 
-**Live demo:** <https://e2e-proving-ground.onrender.com> (free tier: if it has been idle, it takes
+**Live demo:** <https://e2e-casebook.onrender.com> (free tier: if it has been idle, it takes
 about a minute to wake, and it starts empty after every wake).
 
 **Worked solutions:** [`solutions/`](solutions/README.md) has Playwright approaches to 12 cases,

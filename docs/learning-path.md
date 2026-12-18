@@ -10,9 +10,9 @@ Start with locators: labels, roles and form state. Practise them first in the ba
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [138. Billing details](../cases/138-billing-details.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=billing-details) |  |
-| [29. Booking](../cases/29-booking.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=booking/dates) |  |
-| [28. Quote](../cases/28-quote.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=quote) |  |
+| [138. Billing details](../cases/138-billing-details.md) | [Try it](https://e2e-casebook.onrender.com/?try=billing-details) |  |
+| [29. Booking](../cases/29-booking.md) | [Try it](https://e2e-casebook.onrender.com/?try=booking/dates) |  |
+| [28. Quote](../cases/28-quote.md) | [Try it](https://e2e-casebook.onrender.com/?try=quote) |  |
 
 Read first in the QA Interview Bank:
 
@@ -28,9 +28,9 @@ Roles, names and keyboard behaviour: what `getByRole` reads, and what people usi
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [92. Product details](../cases/92-product-details.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=product-tabs) | [Solution](../solutions/cases/aria-tabs/README.md) |
-| [16. The People picker](../cases/16-the-people-picker.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=shop) |  |
-| [199. Exhibition](../cases/199-exhibition.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=exhibition) |  |
+| [92. Product details](../cases/92-product-details.md) | [Try it](https://e2e-casebook.onrender.com/?try=product-tabs) | [Solution](../solutions/cases/aria-tabs/README.md) |
+| [16. The People picker](../cases/16-the-people-picker.md) | [Try it](https://e2e-casebook.onrender.com/?try=shop) |  |
+| [199. Exhibition](../cases/199-exhibition.md) | [Try it](https://e2e-casebook.onrender.com/?try=exhibition) |  |
 
 Read first in the QA Interview Bank:
 
@@ -42,9 +42,9 @@ Many similar rows: filter, scope and check order, not only presence.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [46. Inbox](../cases/46-inbox.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=inbox) |  |
-| [150. Site photos](../cases/150-site-photos.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=site-photos) |  |
-| [100. Hotels](../cases/100-hotels.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=hotels) |  |
+| [46. Inbox](../cases/46-inbox.md) | [Try it](https://e2e-casebook.onrender.com/?try=inbox) |  |
+| [150. Site photos](../cases/150-site-photos.md) | [Try it](https://e2e-casebook.onrender.com/?try=site-photos) |  |
+| [100. Hotels](../cases/100-hotels.md) | [Try it](https://e2e-casebook.onrender.com/?try=hotels) |  |
 
 Read first in the QA Interview Bank:
 
@@ -59,9 +59,9 @@ Web-first assertions, waiting for the right response, and races you have to prov
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [10. A toast and a page that is never idle](../cases/10-a-toast-and-a-page-that-is-never-idle.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=settings) | [Solution](../solutions/cases/toast-and-polling/README.md) |
-| [38. Search](../cases/38-search.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=search) | [Solution](../solutions/cases/search-race/README.md) |
-| [3. Optimistic moves](../cases/03-optimistic-moves.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=board) | [Solution](../solutions/cases/optimistic-moves/README.md) |
+| [10. A toast and a page that is never idle](../cases/10-a-toast-and-a-page-that-is-never-idle.md) | [Try it](https://e2e-casebook.onrender.com/?try=settings) | [Solution](../solutions/cases/toast-and-polling/README.md) |
+| [38. Search](../cases/38-search.md) | [Try it](https://e2e-casebook.onrender.com/?try=search) | [Solution](../solutions/cases/search-race/README.md) |
+| [3. Optimistic moves](../cases/03-optimistic-moves.md) | [Try it](https://e2e-casebook.onrender.com/?try=board) | [Solution](../solutions/cases/optimistic-moves/README.md) |
 
 Read first in the QA Interview Bank:
 
@@ -78,9 +78,9 @@ Clocks, time zones and DST: control time instead of waiting for it.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [6. Due dates, time zones, and DST](../cases/06-due-dates-time-zones-and-dst.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=board) | [Solution](../solutions/cases/due-dates/README.md) |
-| [84. Flash sale](../cases/84-flash-sale.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=flash-sale) |  |
-| [134. Club activity](../cases/134-club-activity.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=club-activity) |  |
+| [6. Due dates, time zones, and DST](../cases/06-due-dates-time-zones-and-dst.md) | [Try it](https://e2e-casebook.onrender.com/?try=board) | [Solution](../solutions/cases/due-dates/README.md) |
+| [84. Flash sale](../cases/84-flash-sale.md) | [Try it](https://e2e-casebook.onrender.com/?try=flash-sale) |  |
+| [134. Club activity](../cases/134-club-activity.md) | [Try it](https://e2e-casebook.onrender.com/?try=club-activity) |  |
 
 Read first in the QA Interview Bank:
 
@@ -96,9 +96,9 @@ Sessions, storage state and tokens: sign in once, then test the edges on their o
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [8. Magic-link sign-in](../cases/08-magic-link-sign-in.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=account) | [Solution](../solutions/cases/magic-link/README.md) |
-| [56. Stay signed in](../cases/56-stay-signed-in.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=sign-in) |  |
-| [187. Team overview](../cases/187-team-overview.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=team-overview) |  |
+| [8. Magic-link sign-in](../cases/08-magic-link-sign-in.md) | [Try it](https://e2e-casebook.onrender.com/?try=account) | [Solution](../solutions/cases/magic-link/README.md) |
+| [56. Stay signed in](../cases/56-stay-signed-in.md) | [Try it](https://e2e-casebook.onrender.com/?try=sign-in) |  |
+| [187. Team overview](../cases/187-team-overview.md) | [Try it](https://e2e-casebook.onrender.com/?try=team-overview) |  |
 
 Read first in the QA Interview Bank:
 
@@ -115,9 +115,9 @@ Downloads and uploads: wait for the event, then check the file itself.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [78. Statement](../cases/78-statement.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=statement) |  |
-| [39. Invoices](../cases/39-invoices.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=invoices) |  |
-| [72. Upload](../cases/72-upload.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=upload) |  |
+| [78. Statement](../cases/78-statement.md) | [Try it](https://e2e-casebook.onrender.com/?try=statement) |  |
+| [39. Invoices](../cases/39-invoices.md) | [Try it](https://e2e-casebook.onrender.com/?try=invoices) |  |
+| [72. Upload](../cases/72-upload.md) | [Try it](https://e2e-casebook.onrender.com/?try=upload) |  |
 
 Read first in the QA Interview Bank:
 
@@ -131,9 +131,9 @@ Totals and rules: check what the app promises, not what it happens to do.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [11. Checkout total](../cases/11-checkout-total.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=shop) | [Solution](../solutions/cases/checkout-total/README.md) |
-| [121. Parking permit](../cases/121-parking-permit.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=parking) |  |
-| [104. Concert tickets](../cases/104-concert-tickets.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=gig-tickets) |  |
+| [11. Checkout total](../cases/11-checkout-total.md) | [Try it](https://e2e-casebook.onrender.com/?try=shop) | [Solution](../solutions/cases/checkout-total/README.md) |
+| [121. Parking permit](../cases/121-parking-permit.md) | [Try it](https://e2e-casebook.onrender.com/?try=parking) |  |
+| [104. Concert tickets](../cases/104-concert-tickets.md) | [Try it](https://e2e-casebook.onrender.com/?try=gig-tickets) |  |
 
 Read first in the QA Interview Bank:
 
@@ -147,9 +147,9 @@ Service workers, IndexedDB and local storage: state that outlives the page.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [111. Bus stop](../cases/111-bus-stop.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=bus-stop) |  |
-| [95. Local notes](../cases/95-local-notes.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=local-notes) |  |
-| [31. Checklist](../cases/31-checklist.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=checklist) |  |
+| [111. Bus stop](../cases/111-bus-stop.md) | [Try it](https://e2e-casebook.onrender.com/?try=bus-stop) |  |
+| [95. Local notes](../cases/95-local-notes.md) | [Try it](https://e2e-casebook.onrender.com/?try=local-notes) |  |
+| [31. Checklist](../cases/31-checklist.md) | [Try it](https://e2e-casebook.onrender.com/?try=checklist) |  |
 
 Read first in the QA Interview Bank:
 
@@ -161,8 +161,8 @@ Permissions, geolocation and consent: set the browser up before the page asks.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [27. Stores](../cases/27-stores.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=stores) |  |
-| [17. Cookie consent](../cases/17-cookie-consent.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=deals) |  |
+| [27. Stores](../cases/27-stores.md) | [Try it](https://e2e-casebook.onrender.com/?try=stores) |  |
+| [17. Cookie consent](../cases/17-cookie-consent.md) | [Try it](https://e2e-casebook.onrender.com/?try=deals) |  |
 
 Read first in the QA Interview Bank:
 
@@ -174,9 +174,9 @@ Two browsers, one sandbox: WebSockets, reconnects and ordering.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [1. Two-user realtime chat](../cases/01-two-user-realtime-chat.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=chat) | [Solution](../solutions/cases/realtime-chat/README.md) |
-| [2. Concurrent edit](../cases/02-concurrent-edit.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=board) | [Solution](../solutions/cases/concurrent-edit/README.md) |
-| [166. Kitchen timer](../cases/166-kitchen-timer.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=kitchen-timer) |  |
+| [1. Two-user realtime chat](../cases/01-two-user-realtime-chat.md) | [Try it](https://e2e-casebook.onrender.com/?try=chat) | [Solution](../solutions/cases/realtime-chat/README.md) |
+| [2. Concurrent edit](../cases/02-concurrent-edit.md) | [Try it](https://e2e-casebook.onrender.com/?try=board) | [Solution](../solutions/cases/concurrent-edit/README.md) |
+| [166. Kitchen timer](../cases/166-kitchen-timer.md) | [Try it](https://e2e-casebook.onrender.com/?try=kitchen-timer) |  |
 
 Read first in the QA Interview Bank:
 
@@ -193,8 +193,8 @@ Parallel runs and feature flags: tests that pass alone and fail together.
 
 | Case | Live | Worked solution |
 |---|---|---|
-| [7. A shared environment](../cases/07-a-shared-environment.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=board) | [Solution](../solutions/cases/shared-environment/README.md) |
-| [5. Feature flag](../cases/05-feature-flag.md) | [Try it](https://e2e-proving-ground.onrender.com/?try=board) | [Solution](../solutions/cases/feature-flag/README.md) |
+| [7. A shared environment](../cases/07-a-shared-environment.md) | [Try it](https://e2e-casebook.onrender.com/?try=board) | [Solution](../solutions/cases/shared-environment/README.md) |
+| [5. Feature flag](../cases/05-feature-flag.md) | [Try it](https://e2e-casebook.onrender.com/?try=board) | [Solution](../solutions/cases/feature-flag/README.md) |
 
 Read first in the QA Interview Bank:
 
