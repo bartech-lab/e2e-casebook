@@ -187,6 +187,9 @@ ol[aria-label="Transcript"] li[aria-current="true"] { font-weight: 700; }
 .packing output { min-width: 1.5rem; text-align: center; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 100; padding: 0.5rem 0.9rem; border-radius: 8px; background: var(--surface); color: var(--accent); border: 1px solid var(--accent); font-weight: 600; }
+.skip-link:not(:focus) { width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#page-content:focus { outline: none; }
 .help-filler { height: 120vh; }
 
 .co-scroll { height: 28rem; max-width: 34rem; overflow-y: auto; scroll-padding-top: 3.5rem; scroll-padding-bottom: 4.5rem; border: 1px solid var(--border); border-radius: var(--radius); }

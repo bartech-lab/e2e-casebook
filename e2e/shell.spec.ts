@@ -37,6 +37,35 @@ test('shell controls are not found by getByLabel', async ({ page, request }) => 
   await expect(page.getByRole('navigation', { name: 'Sandbox' }).getByLabel(/./)).toHaveCount(0);
 });
 
+test('the first Tab reaches a skip link that leads past the navigation', async ({ page, request }) => {
+  const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
+  await page.goto(`/s/${id}/notes`);
+  await join(page);
+  await page.reload();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+  const skip = page.getByRole('link', { name: 'Skip to the page' });
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport({ ratio: 1 });
+  const url = page.url();
+  await page.keyboard.press('Enter');
+  await expect(main).toBeFocused();
+  expect(page.url()).toBe(url);
+  await page.keyboard.press('Tab');
+  await expect(main.locator(':focus')).toHaveCount(1);
+  await main.getByRole('heading', { level: 1 }).click();
+  await expect(main).not.toBeFocused();
+});
+
+test('the sandbox navigation is a landmark of its own, outside main', async ({ page, request }) => {
+  const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
+  await page.goto(`/s/${id}/notes`);
+  await join(page);
+  await expect(page.getByRole('navigation', { name: 'Sandbox' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('navigation', { name: 'Sandbox' })).toHaveCount(0);
+});
+
 test('Jump to a case finds a case by number and topic, and goes there', async ({ page, request }) => {
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
