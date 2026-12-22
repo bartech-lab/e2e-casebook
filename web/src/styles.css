@@ -623,6 +623,7 @@ ol[aria-label="Transcript"] li[aria-current="true"] { font-weight: 700; }
 .timetable-grid caption { font-weight: 600; text-align: left; padding-bottom: 0.25rem; }
 .timetable-grid th, .timetable-grid td { width: 3rem; height: 2rem; text-align: center; border: 1px solid #e5e7eb; }
 .timetable-grid .weekend { background: #f3f4f6; }
+:root[data-ui='dark'] .timetable-grid .weekend { background: var(--accent-soft); }
 .timetable-grid [aria-current='date'] { outline: 2px solid #2563eb; font-weight: 700; }
 
 .parcel-lockers .locker { display: block; padding: 0.25rem 0; }
