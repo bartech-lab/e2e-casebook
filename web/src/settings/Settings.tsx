@@ -8,7 +8,12 @@ const TOAST_MS = 2000;
 
 export function Settings({ sandbox }: { sandbox: string }) {
   const url = `/api/s/${sandbox}/settings`;
-  const settings = useQuery({ queryKey: ['settings', sandbox], queryFn: async () => json<SettingsData>(await fetch(url)) });
+  // gcTime 0: the form starts from what the server has, not from an earlier visit.
+  const settings = useQuery({
+    queryKey: ['settings', sandbox],
+    queryFn: async () => json<SettingsData>(await fetch(url)),
+    gcTime: 0,
+  });
   const [form, setForm] = useState<SettingsData | null>(null);
   const [toast, setToast] = useState(0);
 
@@ -39,16 +44,26 @@ export function Settings({ sandbox }: { sandbox: string }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
+          setToast(0);
           save.mutate(form);
         }}
       >
         <label>
           Display name{' '}
-          <input value={form.displayName} maxLength={40} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
+          <input
+            value={form.displayName}
+            maxLength={40}
+            readOnly={save.isPending}
+            onChange={(e) => setForm({ ...form, displayName: e.target.value })}
+          />
         </label>
         <label>
           Theme{' '}
-          <select value={form.theme} onChange={(e) => setForm({ ...form, theme: e.target.value as SettingsData['theme'] })}>
+          <select
+            value={form.theme}
+            disabled={save.isPending}
+            onChange={(e) => setForm({ ...form, theme: e.target.value as SettingsData['theme'] })}
+          >
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
@@ -57,6 +72,7 @@ export function Settings({ sandbox }: { sandbox: string }) {
           <input
             type="checkbox"
             checked={form.emailDigest}
+            disabled={save.isPending}
             onChange={(e) => setForm({ ...form, emailDigest: e.target.checked })}
           />{' '}
           Email me a daily digest

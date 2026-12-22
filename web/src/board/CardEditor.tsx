@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { HttpError } from '../http.ts';
 import { Link } from '../router.tsx';
 import { STATUS_LABEL, cardKey, fetchCard, patchCard, type Card } from './api.ts';
@@ -7,8 +7,13 @@ import { STATUS_LABEL, cardKey, fetchCard, patchCard, type Card } from './api.ts
 type Draft = { title: string; description: string; dueDate: string };
 
 export function CardEditor({ sandbox, id, name }: { sandbox: string; id: number; name: string }) {
-  const queryClient = useQueryClient();
-  const card = useQuery({ queryKey: cardKey(sandbox, id), queryFn: () => fetchCard(sandbox, id), staleTime: Infinity });
+  // gcTime 0: editing starts from the card the server has, not from an earlier visit.
+  const card = useQuery({
+    queryKey: cardKey(sandbox, id),
+    queryFn: () => fetchCard(sandbox, id),
+    staleTime: Infinity,
+    gcTime: 0,
+  });
   const [base, setBase] = useState<Card | null>(null);
   const [draft, setDraft] = useState<Draft>({ title: '', description: '', dueDate: '' });
   const [conflict, setConflict] = useState<Card | null>(null);
@@ -35,7 +40,6 @@ export function CardEditor({ sandbox, id, name }: { sandbox: string; id: number;
       setBase(updated);
       setConflict(null);
       setSaved(true);
-      queryClient.setQueryData(cardKey(sandbox, id), updated);
     },
     onError: (error) => {
       if (error instanceof HttpError && error.status === 412) {
@@ -125,7 +129,6 @@ export function CardEditor({ sandbox, id, name }: { sandbox: string; id: number;
               setBase(conflict);
               setDraft({ title: conflict.title, description: conflict.description, dueDate: conflict.dueDate ?? '' });
               setConflict(null);
-              queryClient.setQueryData(cardKey(sandbox, id), conflict);
             }}
           >
             Use theirs
