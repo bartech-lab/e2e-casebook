@@ -6,6 +6,7 @@ const PLAIN: Record<string, string> = {
   ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z',
   Ą: 'A', Ć: 'C', Ę: 'E', Ł: 'L', Ń: 'N', Ó: 'O', Ś: 'S', Ź: 'Z', Ż: 'Z',
   '\u2018': "'", '\u2019': "'", '\u201C': '"', '\u201D': '"', '\u2013': '-', '\u2014': '-', '\u2026': '...',
+  '\u201E': '"', '\u201A': "'",
 };
 
 const isGsm = (ch: string) => GSM_BASIC.has(ch) || GSM_EXTENDED.has(ch);
