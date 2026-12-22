@@ -142,6 +142,19 @@ test('duplicate title is detected against a card created by POST, not only defau
   assert.equal((await getCards(app, sb)).filter((c) => c.title.toLowerCase() === 'mixed case').length, 1);
 });
 
+test('titles that differ only in the case of letters outside English are the same title', async (t) => {
+  const { app, sb } = await setup(t);
+  assert.equal((await api(app, sb, 'POST', '/cards', { title: 'Żółta łódź' })).statusCode, 201);
+  const dup = await api(app, sb, 'POST', '/cards', { title: 'ŻÓŁTA ŁÓDŹ' });
+  assert.equal(dup.statusCode, 409, `second card with the same title: ${dup.body}`);
+  assert.equal(dup.json().existing.title, 'Żółta łódź', 'the title stays as it was typed');
+  const other = await api(app, sb, 'POST', '/cards', { title: 'Zebra' });
+  const renamed = await api(app, sb, 'PATCH', `/cards/${other.json().id}`, { title: 'ŻÓŁTA łódź' });
+  assert.equal(renamed.statusCode, 409, `renamed onto the same title: ${renamed.body}`);
+  const found = await api(app, sb, 'GET', `/cards?q=${encodeURIComponent('ŁÓDŹ')}`);
+  assert.deepEqual(found.json().cards.map((c: Card) => c.title), ['Żółta łódź']);
+});
+
 test('same title in a different sandbox is allowed', async (t) => {
   const { app, sb } = await setup(t);
   const sb2 = await newSandbox(app);

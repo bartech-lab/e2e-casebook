@@ -27,6 +27,8 @@ export type Store = ReturnType<typeof openStore>;
 
 export function openStore(path: string) {
   const db = new DatabaseSync(path);
+  // SQLite's own lower() knows only the letters A to Z.
+  db.function('fold', { deterministic: true }, (s) => String(s).normalize('NFC').toLowerCase());
   db.exec(`
     PRAGMA foreign_keys = ON;
     CREATE TABLE IF NOT EXISTS sandboxes (
@@ -59,10 +61,10 @@ export function openStore(path: string) {
     RETURNING id
   `);
   const selectCardByTitle = db.prepare(
-    `SELECT ${'id, title, description, status, version, updated_by AS updatedBy, due_date AS dueDate'} FROM cards WHERE sandbox = ? AND lower(title) = lower(?)`,
+    `SELECT ${'id, title, description, status, version, updated_by AS updatedBy, due_date AS dueDate'} FROM cards WHERE sandbox = ? AND fold(title) = fold(?)`,
   );
   const searchCards = db.prepare(
-    `SELECT ${'id, title, description, status, version, updated_by AS updatedBy, due_date AS dueDate'} FROM cards WHERE sandbox = ? AND instr(lower(title), lower(?)) > 0 ORDER BY id`,
+    `SELECT ${'id, title, description, status, version, updated_by AS updatedBy, due_date AS dueDate'} FROM cards WHERE sandbox = ? AND instr(fold(title), fold(?)) > 0 ORDER BY id`,
   );
   const selectCards = db.prepare(`SELECT ${cardColumns} FROM cards WHERE sandbox = ? ORDER BY id`);
   const selectCard = db.prepare(`SELECT ${cardColumns} FROM cards WHERE sandbox = ? AND id = ?`);
