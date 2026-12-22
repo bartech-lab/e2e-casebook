@@ -17,8 +17,19 @@ function measure(text: string) {
   const units = unicode ? text.length : chars.reduce((n, ch) => n + (GSM_EXTENDED.has(ch) ? 2 : 1), 0);
   const single = unicode ? 70 : 160;
   const part = unicode ? 67 : 153;
-  const parts = units <= single ? 1 : Math.ceil(units / part);
-  const left = (parts === 1 ? single : parts * part) - units;
+  let parts = 1;
+  let left = single - units;
+  if (left < 0) {
+    left = part;
+    for (const ch of chars) {
+      const size = unicode ? ch.length : GSM_EXTENDED.has(ch) ? 2 : 1;
+      if (size > left) {
+        parts += 1;
+        left = part;
+      }
+      left -= size;
+    }
+  }
   const culprits = [...new Set(chars.filter((ch) => !isGsm(ch)))];
   return { unicode, parts, left, culprits };
 }
