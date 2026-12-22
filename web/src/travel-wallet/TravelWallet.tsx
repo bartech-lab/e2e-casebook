@@ -28,6 +28,7 @@ export function TravelWallet({ sandbox }: { sandbox: string }) {
   const [amount, setAmount] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     void fetch(`/api/s/${sandbox}/wallet`)
@@ -37,20 +38,29 @@ export function TravelWallet({ sandbox }: { sandbox: string }) {
 
   async function add(e: FormEvent) {
     e.preventDefault();
+    if (busy) return;
+    setStatus('');
     const minor = toMinor(amount, currency);
     if (typeof minor === 'string') {
       setError(minor);
       return;
     }
     setError('');
-    const res = await fetch(`/api/s/${sandbox}/wallet/add`, sendJson('POST', { currency, minor }));
-    if (!res.ok) {
-      setStatus('Could not add the money. Try again.');
-      return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/s/${sandbox}/wallet/add`, sendJson('POST', { currency, minor }));
+      if (!res.ok) {
+        setStatus('Could not add the money. Try again.');
+        return;
+      }
+      setBalances(((await res.json()) as { balances: Record<Currency, number> }).balances);
+      setStatus(`Added ${show(minor, currency)}.`);
+      setAmount((now) => (now === amount ? '' : now));
+    } catch {
+      setStatus('Could not reach the server. Check the balance before you try again.');
+    } finally {
+      setBusy(false);
     }
-    setBalances(((await res.json()) as { balances: Record<Currency, number> }).balances);
-    setStatus(`Added ${show(minor, currency)}.`);
-    setAmount('');
   }
 
   return (
@@ -77,7 +87,9 @@ export function TravelWallet({ sandbox }: { sandbox: string }) {
         <label>
           Amount <input inputMode="decimal" value={amount} aria-invalid={error ? true : undefined} aria-describedby="wallet-error" onChange={(e) => setAmount(e.target.value)} />
         </label>{' '}
-        <button type="submit">Add money</button>
+        <button type="submit" disabled={busy}>
+          Add money
+        </button>
         <p id="wallet-error" className="wallet-error">
           {error}
         </p>
