@@ -6,8 +6,8 @@ type Credential = { id: string; name: string; spki: Buffer; alg: number; count: 
 type Body = Record<string, unknown>;
 
 const sha256 = (data: Buffer | string) => createHash('sha256').update(data).digest();
-const origin = (req: FastifyRequest) => `http://${req.headers.host}`;
-const rpId = (req: FastifyRequest) => String(req.headers.host).replace(/:\d+$/, '');
+const origin = (req: FastifyRequest) => `${req.protocol}://${req.host}`;
+const rpId = (req: FastifyRequest) => req.hostname;
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 
 export type Passkeys = ReturnType<typeof createPasskeys>;

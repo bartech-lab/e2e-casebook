@@ -203,6 +203,27 @@ test('origin must include the port from the Host header', async (t) => {
   await expectError(res, 'Wrong origin.');
 });
 
+test('behind an https proxy a passkey works for the https page and not for the http one', async (t) => {
+  const { app, sb } = await setup(t);
+  const headers = { host: '10.0.0.5:3000', 'x-forwarded-host': 'demo.example', 'x-forwarded-proto': 'https' };
+  const post = (path: string, payload?: object) => app.inject({ method: 'POST', url: `/api/s/${sb}/passkeys/${path}`, headers, payload });
+  const auth = newAuthenticator('proxied');
+  const made = async (origin: string) =>
+    post('register', registerBody(auth, clientData('webauthn.create', (await post('register/options')).json().challenge, origin)));
+
+  const plain = await made('http://demo.example');
+  assert.equal(plain.statusCode, 400, `the http page was accepted: ${plain.body}`);
+  assert.equal(plain.json().error, 'Wrong origin.');
+  const ok = await made('https://demo.example');
+  assert.equal(ok.statusCode, 200, `register: ${ok.body}`);
+
+  const cd = clientData('webauthn.get', (await post('login/options')).json().challenge, 'https://demo.example');
+  const ad = authData({ rp: 'demo.example' });
+  const signature = sign('sha256', Buffer.concat([ad, sha(Buffer.from(cd, 'base64url'))]), auth.privateKey);
+  const login = await post('login', { id: auth.id, clientDataJSON: cd, authenticatorData: b64(ad), signature: b64(signature) });
+  assert.equal(login.statusCode, 200, `login: ${login.body}`);
+});
+
 test('login with a wrong origin is rejected', async (t) => {
   const { app, sb } = await setup(t);
   const auth = newAuthenticator('k');
