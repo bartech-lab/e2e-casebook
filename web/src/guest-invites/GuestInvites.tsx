@@ -8,9 +8,10 @@ function normalise(text: string): string | null {
   const at = text.lastIndexOf('@');
   if (at <= 0 || at === text.length - 1) return null;
   const local = text.slice(0, at);
-  const domain = text.slice(at + 1);
+  const domain = text.slice(at + 1).normalize('NFC');
   if (!LOCAL.test(local) || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return null;
-  const labels = domain.split('.');
+  // Hindi, Thai and other scripts write some vowels as marks on the letter before them.
+  const labels = domain.replace(/([\p{L}\p{N}])[\p{Mn}\p{Mc}]+/gu, '$1').split('.');
   if (labels.length < 2 || !labels.every((l) => LABEL.test(l)) || !TLD.test(labels.at(-1)!)) return null;
   return `${local}@${domain.toLowerCase()}`;
 }
