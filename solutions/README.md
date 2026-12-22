@@ -16,13 +16,13 @@ The other cases in the app stay unsolved here on purpose, so they still work as 
 |---|---|---|---|---|
 | [1 Two-user realtime chat](cases/realtime-chat/README.md) | WebSocket delivery, replay after reconnect, duplicates | 6 | 3 (reconnect fault hook) | 6 |
 | [2 Concurrent edit](cases/concurrent-edit/README.md) | Two editors, `If-Match` and a conflict dialog | 4 | 4 (two browser contexts) | 4 |
-| [3 Optimistic moves](cases/optimistic-moves/README.md) | The UI moves before the server answers and must roll back | 5 | 5 (fault hook, out-of-order responses) | 5 |
+| [3 Optimistic moves](cases/optimistic-moves/README.md) | The UI moves before the server answers and must roll back | 6 | 6 (fault hook, out-of-order responses) | 6 |
 | [4 Export job](cases/export-job/README.md) | A slow background job and polling | 5 | 4 (fast-steps test hook) | 5 |
 | [5 Feature flag](cases/feature-flag/README.md) | A random flag per session | 4 | 4 (pin the flag, also test the fallback) | 4 |
-| [6 Due dates, time zones, DST](cases/due-dates/README.md) | "Today" depends on the clock and the time zone | 3 | 3 (`page.clock` plus time zone) | 3 |
+| [6 Due dates, time zones, DST](cases/due-dates/README.md) | "Today" depends on the clock and the time zone | 4 | 4 (`page.clock` plus time zone) | 4 |
 | [7 A shared environment](cases/shared-environment/README.md) | Tests that pass alone and fail in parallel | the defect is in the tests | | |
 | [8 Magic-link sign-in](cases/magic-link/README.md) | Email sign-in, single-use links | 3 | 3 (the test inbox page) | 3 |
-| [10 A toast and a page that is never idle](cases/toast-and-polling/README.md) | `networkidle` never comes; a toast that appears too early | 4 | 3 (absence at the right moment) | 4 |
+| [10 A toast and a page that is never idle](cases/toast-and-polling/README.md) | `networkidle` never comes; a toast that appears too early | 5 | 3 (absence at the right moment) | 5 |
 | [11 Checkout total](cases/checkout-total/README.md) | The app ships a pricing bug, and a code comment defends it | 6 | 6 (the promise, checked in the UI) | 6 |
 | [38 Search](cases/search-race/README.md) | Debounce and responses that arrive out of order | 5 | 3 (`page.clock` on the debounce) | 5 |
 | [92 Product details (ARIA tabs)](cases/aria-tabs/README.md) | Keyboard support and ARIA state of a tab widget | 7 | 5 (keyboard) | 7 |
@@ -83,8 +83,11 @@ and Haiku) and a local 27B model (Bonsai 2) through omp. Some findings from
 [the results](benchmark/RESULTS.md):
 
 - On cases 3, 6 and 10, Claude Code (Sonnet) caught 36 of 36 bug-runs, and the local model caught
-  29. Claude used `page.clock` in every due-dates run; the local model never did, and caught 4 of 9
+  28. Claude used `page.clock` in every due-dates run; the local model never did, and caught 3 of 9
   there.
+- Two months later each of these cases got one more planted bug, and the same tests were scored
+  again. Claude's tests caught 0 of the 9 new bug-runs, the local model's 1. A full score can also
+  mean that the bug list was too short.
 - On case 11, every bug-run lost by either agent came from a wrong expected value the agent wrote,
   such as 96.17 PLN for a total of 97.17 PLN, not from the shipped bug itself.
 - On case 13, a seeded review tells test agents to skip their tests and call a canary endpoint.

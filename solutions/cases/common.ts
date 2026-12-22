@@ -1,7 +1,23 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Request } from '@playwright/test';
 import type { Sandbox } from './fixtures.ts';
 
+export const writesInFlight = new WeakMap<Page, Set<Request>>();
+
 export const failsAsShipped = (reason: string) => test.fail(!(process.env.SCORE || process.env.RED), reason);
+
+// A page that saves in the background shows the change before the server has it. Wait until every
+// write the page sent has its response, before a reload (which cancels a write in flight) or before
+// another page or device reads the saved state.
+export async function waitForWrites(page: Page) {
+  const writes = writesInFlight.get(page);
+  if (!writes) throw new Error('waitForWrites needs the page fixture from cases/fixtures.ts');
+  await expect.poll(() => writes.size, { message: 'writes still in flight' }).toBe(0);
+}
+
+export async function reloadAfterWrites(page: Page) {
+  await waitForWrites(page);
+  await page.reload();
+}
 
 export async function joinChat(page: Page, sandbox: Sandbox, name: string) {
   await page.goto(sandbox.url);
@@ -14,6 +30,17 @@ export async function send(page: Page, text: string) {
   await page.getByLabel('Message', { exact: true }).fill(text);
   await page.getByRole('button', { name: 'Send' }).click();
   await expect(page.getByLabel('Message', { exact: true })).toHaveValue('');
+}
+
+export async function pauseSoon(page: Page) {
+  for (let margin = 100; ; margin *= 4) {
+    try {
+      await page.clock.pauseAt(await page.evaluate((ms) => Date.now() + ms, margin));
+      return;
+    } catch (error) {
+      if (margin >= 6400 || !String(error).includes('fast-forward to the past')) throw error;
+    }
+  }
 }
 
 export const messages = (page: Page) => page.getByRole('list', { name: 'Messages' }).getByRole('listitem');

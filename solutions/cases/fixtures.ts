@@ -5,8 +5,9 @@ import {
   type BrowserContext,
   type BrowserContextOptions,
   type Page,
+  type Request,
 } from '@playwright/test';
-import { sharedSandbox } from './common.ts';
+import { sharedSandbox, writesInFlight } from './common.ts';
 
 export type Card = { id: number; title: string; description: string; status: string; version: number; updatedBy: string };
 
@@ -54,9 +55,20 @@ function makeSandbox(request: APIRequestContext, id: string): Sandbox {
     };
 }
 
+const isWrite = (r: Request) => r.method() !== 'GET' && ['fetch', 'xhr', 'beacon', 'ping'].includes(r.resourceType());
+
 export type NewContext = (options?: BrowserContextOptions) => Promise<BrowserContext>;
 
 export const test = base.extend<{ sandbox: Sandbox; shared: Sandbox; newContext: NewContext }>({
+  page: async ({ page }, use) => {
+    const writes = new Set<Request>();
+    writesInFlight.set(page, writes);
+    page.on('request', (r) => isWrite(r) && writes.add(r));
+    page.on('response', (r) => writes.delete(r.request()));
+    page.on('requestfinished', (r) => writes.delete(r));
+    page.on('requestfailed', (r) => writes.delete(r));
+    await use(page);
+  },
   sandbox: async ({ request }, use) => {
     const res = await request.post('/api/sandboxes');
     await ok(res);

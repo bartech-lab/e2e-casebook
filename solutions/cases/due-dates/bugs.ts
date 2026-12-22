@@ -19,4 +19,10 @@ export const bugs: Bug[] = [
       { file: "web/src/board/due.ts", find: "    const timer = setInterval(() => setNow(new Date()), everyMs);", replace: "    const timer = setInterval(() => {}, everyMs);" },
     ],
   },
+  {
+    name: "Badge hidden from view",
+    edits: [
+      { file: "web/src/board/Board.tsx", find: "<span className=\"due\" data-testid=\"due\"", replace: "<span hidden className=\"due\" data-testid=\"due\"" },
+    ],
+  },
 ];

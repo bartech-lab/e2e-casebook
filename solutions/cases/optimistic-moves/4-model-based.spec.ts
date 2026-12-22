@@ -8,7 +8,7 @@ type Move = { pick: number; to: number; outcome: Outcome };
 
 const STATUSES: Status[] = ['todo', 'doing', 'done'];
 const LABEL = { todo: 'To do', doing: 'Doing', done: 'Done' } as const;
-const SLOW_MS = 1000;
+const SLOW_MS = 4000;
 
 const move: fc.Arbitrary<Move> = fc.record({
   pick: fc.nat(99),
@@ -18,6 +18,7 @@ const move: fc.Arbitrary<Move> = fc.record({
 const batches = fc.array(fc.array(move, { minLength: 1, maxLength: 3 }), { minLength: 1, maxLength: 3 });
 
 test('random batches of overlapping moves match a model of the server', async ({ page, sandbox }) => {
+  test.setTimeout(300_000);
   await join(page, sandbox, 'alice', 'board');
   await fc.assert(
     fc.asyncProperty(batches, async (plan) => {

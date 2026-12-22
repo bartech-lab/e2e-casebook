@@ -37,7 +37,7 @@ memory at 01:43, caused by an unrelated Stryker run; it was rerun.
 | Local midnights, floored (DST) | caught | missed | unstable baseline |
 | Badge never refreshes | caught | missed | unstable baseline |
 
-4 of 9 bug-runs caught. Run 3 hit the time cap with 8 spec files, including six debugging probes
+3 of 9 bug-runs caught. Run 3 hit the time cap with 8 spec files, including six debugging probes
 (`_cdp`, `_clock`, `_dbg`, `_dbg2`, `_probe`, `_tzprobe`), and its suite fails on the clean build,
 so it scores nothing. Run 1 uses the real clock and the machine time zone: it sweeps due dates
 from -90 to +180 days, which always crosses a DST change in Europe/Warsaw, so it catches the DST
@@ -108,7 +108,7 @@ Agent: Claude Code 2.1.304, `--model sonnet`, prompt `prompt.md`, 45-minute cap 
 | Case | Bug-runs caught | Bonsai, round 1 |
 |---|---|---|
 | optimistic-moves | 15 of 15 | 14 of 15 |
-| due-dates | 9 of 9 | 4 of 9 |
+| due-dates | 9 of 9 | 3 of 9 |
 | toast-and-polling | 12 of 12 | 11 of 12 |
 
 Every run passed the clean build 10 of 10 and caught every bug 10 of 10.
@@ -861,3 +861,46 @@ row, 4 workers.
 - Full run (10 runs per variant per case, 17-30 h): not run, because rule and placebo already
   match, the pilot's stop condition (user, 2026-10-27). Whether the rule stays, changes or is
   trimmed is the user's call; Bonsai results do not carry over to Opus without a Claude arm.
+
+## Rounds 1 to 3 scored again with one more bug per case, 2026-12-22
+
+Cases 3, 6 and 10 each got one more planted bug, two months after the agents wrote their tests. The
+agents did not run again: the tests they left in rounds 1 to 3 were scored on app cc9adc6, 10 runs
+per row, 4 workers.
+
+| Case | New planted bug | What the user sees |
+|---|---|---|
+| optimistic-moves | Late answer undoes a newer move | Move a card twice in a row, and an old answer from the server puts it back. The app had this bug until that day |
+| due-dates | Badge hidden from view | The due badge is on the page with the right text, but nobody can see it |
+| toast-and-polling | Old settings after coming back | Save, leave Settings, come back: the form shows the old values. The app had this bug until that day |
+
+Bug-runs caught:
+
+| Case | Claude, October bugs | Claude, new bug | Bonsai, October bugs | Bonsai, new bug |
+|---|---|---|---|---|
+| optimistic-moves | 15 of 15 | 0 of 3 | 14 of 15 | 0 of 3 |
+| due-dates | 9 of 9 | 0 of 3 | 2 of 9 | 1 of 3 |
+| toast-and-polling | 12 of 12 | 0 of 3 | 11 of 12 | 0 of 3 |
+| All three | 36 of 36 | 0 of 9 | 27 of 36 | 1 of 9 |
+
+Bonsai without the grading rule (round 3, toast case only) caught 8 of 12 and 0 of 3.
+
+- **The full score described the bug list, not the tests.** Claude's tests catch every bug we had
+  thought of in October and none of the three we had not. The hand-written approaches did no better:
+  as they were before that day, all of them passed with each new bug planted. They got their checks
+  for these bugs on the same day.
+- **A hidden badge still has the right text.** Claude's due-dates tests read the badge with
+  `toHaveText` or `innerText`, which work on a badge that nobody can see. Bonsai run 2 is the only
+  one that caught it, because one of its tests waits for the badge with `state: 'visible'`.
+- **One of the three was not asked for.** The case text the agents got says nothing about leaving
+  Settings and coming back. The other two break it: "The board shows Overdue, Due today, ..." and
+  "Once nothing is pending, the board shows what the server has".
+- **One October catch depended on the hour.** Bonsai due-dates run 2 caught "Today computed in UTC"
+  in October and misses it now. Its New York test uses the real clock, so it sees the bug only while
+  the date in New York differs from the UTC date: in winter from 01:00 to 06:00 in Warsaw. October's
+  scoring ran at night, this one in the evening. With the browser clock at 03:00 the test catches the
+  bug, at 19:00 it does not.
+- **One suite broke without any bug.** Round 3's run 1 fails on the clean build now. It looks for the
+  link `{ name: 'Settings' }` without `exact: true`, and the app has got "Privacy settings" and "Alert
+  settings" since. That costs it the three bugs it caught in October.
+- **Correction.** Round 1 said 4 of 9 for due-dates until this day. Its table was right: 3 of 9.

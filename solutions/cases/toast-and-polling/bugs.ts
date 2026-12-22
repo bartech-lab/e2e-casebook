@@ -25,4 +25,10 @@ export const bugs: Bug[] = [
       { file: "web/src/settings/Settings.tsx", find: "          save.mutate(form);", replace: "          save.mutate(settings.data!);" },
     ],
   },
+  {
+    name: "Old settings after coming back",
+    edits: [
+      { file: "web/src/settings/Settings.tsx", find: "    gcTime: 0,\n", replace: "" },
+    ],
+  },
 ];

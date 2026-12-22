@@ -142,8 +142,8 @@
     ]
   },
   "optimistic-moves": {
-    "app": "bb282be",
-    "date": "2026-10-22",
+    "app": "cc9adc6",
+    "date": "2026-12-22",
     "runs": 10,
     "workers": 4,
     "approaches": [
@@ -162,10 +162,10 @@
       ],
       [
         "Median time, clean build",
-        "330 ms",
-        "302 ms",
-        "2,310 ms",
-        "26,785 ms"
+        "795 ms",
+        "565 ms",
+        "3,531 ms",
+        "71,883 ms"
       ],
       [
         "No rollback",
@@ -201,6 +201,13 @@
         "missed",
         "caught",
         "caught"
+      ],
+      [
+        "Late answer undoes a newer move",
+        "missed",
+        "missed",
+        "caught",
+        "missed"
       ]
     ]
   },
@@ -331,8 +338,8 @@
     ]
   },
   "due-dates": {
-    "app": "2e0a9ad",
-    "date": "2026-10-22",
+    "app": "cc9adc6",
+    "date": "2026-12-22",
     "runs": 10,
     "workers": 4,
     "approaches": [
@@ -349,9 +356,9 @@
       ],
       [
         "Median time, clean build",
-        "234 ms",
-        "715 ms",
-        "308 ms"
+        "254 ms",
+        "776 ms",
+        "330 ms"
       ],
       [
         "Today computed in UTC",
@@ -367,6 +374,12 @@
       ],
       [
         "Badge never refreshes",
+        "missed",
+        "caught",
+        "missed"
+      ],
+      [
+        "Badge hidden from view",
         "missed",
         "caught",
         "missed"
@@ -423,8 +436,8 @@
     ]
   },
   "toast-and-polling": {
-    "app": "2e0a9ad",
-    "date": "2026-10-22",
+    "app": "cc9adc6",
+    "date": "2026-12-22",
     "runs": 10,
     "workers": 4,
     "approaches": [
@@ -443,15 +456,15 @@
       ],
       [
         "Median time, clean build",
-        "533 ms",
-        "271 ms",
-        "246 ms",
-        "1,723 ms"
+        "926 ms",
+        "277 ms",
+        "195 ms",
+        "2,052 ms"
       ],
       [
         "Toast shown before the server confirms",
         "missed",
-        "flaky (3/10 failed)",
+        "caught",
         "missed",
         "caught"
       ],
@@ -474,6 +487,13 @@
         "caught",
         "missed",
         "caught",
+        "missed"
+      ],
+      [
+        "Old settings after coming back",
+        "caught",
+        "missed",
+        "missed",
         "missed"
       ]
     ]

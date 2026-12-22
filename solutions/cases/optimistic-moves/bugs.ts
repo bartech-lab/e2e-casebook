@@ -34,4 +34,10 @@ export const bugs: Bug[] = [
       { file: "server/store.ts", find: "        change.status ?? card.status,", replace: "        card.status," },
     ],
   },
+  {
+    name: "Late answer undoes a newer move",
+    edits: [
+      { file: "web/src/board/Board.tsx", find: "c.id === card.id && card.version >= c.version ? card : c", replace: "c.id === card.id ? card : c" },
+    ],
+  },
 ];
