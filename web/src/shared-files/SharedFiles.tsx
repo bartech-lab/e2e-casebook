@@ -6,6 +6,9 @@ const FILES = [
   { raw: 'notes.txt', kb: 2, owner: 'Ola' },
 ];
 
+// For most types a browser adds an ending to a name that has none, such as .html or .txt. Not for this one.
+const CONTENT = 'data:application/octet-stream,Made-up%20file';
+
 const MARKS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
 
 const escapeMarks = (name: string) => name.replace(MARKS, (c) => `⟨U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}⟩`);
@@ -34,7 +37,7 @@ export function SharedFiles() {
               <bdi className="file-name">{d.shown}</bdi> <span className="file-meta">{f.kb} KB, by {f.owner}</span>{' '}
               <span className="file-type">Type: {d.type}</span>
               {d.marked && <span className="file-warning"> Hidden direction marks in this name.</span>}{' '}
-              <a href={`#file-${encodeURIComponent(d.safe)}`} download={d.safe}>
+              <a href={CONTENT} download={d.safe}>
                 Download
               </a>
             </li>
