@@ -1,8 +1,9 @@
 import type { FastifyInstance } from 'fastify';
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, type Hash } from 'node:crypto';
 
 type Params = { sandbox: string };
-type Upload = { name: string; size: number; parts: Buffer[]; offset: number };
+// Only the running hash is kept: the bytes of all videos would fill the server's memory.
+type Upload = { name: string; size: number; hash: Hash; offset: number };
 type Fault = { part: number; after: boolean };
 const MAX = 50 * 1024 * 1024;
 
@@ -31,7 +32,7 @@ export function createResumableUploads() {
           return reply.code(400).send({ error: 'body must be { name, size } with size up to 50 MB' });
         }
         const id = randomBytes(8).toString('hex');
-        of(req.params.sandbox).set(id, { name, size, parts: [], offset: 0 });
+        of(req.params.sandbox).set(id, { name, size, hash: createHash('sha256'), offset: 0 });
         return reply.code(201).send({ id, offset: 0 });
       });
 
@@ -58,7 +59,7 @@ export function createResumableUploads() {
           const at = Number(req.headers['upload-offset']);
           if (at !== u.offset) return reply.code(409).send({ offset: u.offset });
           if (u.offset + body.length > u.size) return reply.code(400).send({ error: 'more bytes than the size' });
-          u.parts.push(body);
+          u.hash.update(body);
           u.offset += body.length;
           if (f?.after) return reply.code(500).send({ error: 'server error' });
           return { offset: u.offset };
@@ -68,7 +69,7 @@ export function createResumableUploads() {
       scope.get<{ Params: Params }>('/video-uploads', async (req) => ({
         files: [...of(req.params.sandbox).values()]
           .filter((u) => u.offset === u.size)
-          .map((u) => ({ name: u.name, size: u.size, sha256: createHash('sha256').update(Buffer.concat(u.parts)).digest('hex') })),
+          .map((u) => ({ name: u.name, size: u.size, sha256: u.hash.copy().digest('hex') })),
       }));
     },
     fail(sandbox: string, list: Fault[]) {
