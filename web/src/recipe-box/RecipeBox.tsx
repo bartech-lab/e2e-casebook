@@ -24,7 +24,7 @@ function invalidate(url: string) {
   listeners.forEach((l) => l());
 }
 
-function useQuery<T>(url: string): T | undefined {
+function useQuery<T>(url: string, onFail?: () => void): T | undefined {
   const [data, setData] = useState<T>();
   const [version, setVersion] = useState(0);
   useEffect(() => {
@@ -38,7 +38,7 @@ function useQuery<T>(url: string): T | undefined {
     let live = true;
     load<T>(url).then(
       (d) => live && setData(d),
-      () => {},
+      () => live && onFail?.(),
     );
     return () => {
       live = false;
@@ -48,7 +48,10 @@ function useQuery<T>(url: string): T | undefined {
 }
 
 function Editor({ base, id, onDone, onStatus }: { base: string; id: string; onDone: () => void; onStatus: (s: string) => void }) {
-  const recipe = useQuery<Recipe>(`${base}/recipes/${id}`);
+  const recipe = useQuery<Recipe>(`${base}/recipes/${id}`, () => {
+    onStatus('Could not open the recipe. Try again.');
+    onDone();
+  });
   if (!recipe) return <p>Loading…</p>;
   return <EditorForm key={`${recipe.id}:${recipe.title}:${recipe.minutes}`} base={base} recipe={recipe} onDone={onDone} onStatus={onStatus} />;
 }
@@ -137,7 +140,9 @@ export function RecipeBox({ sandbox }: { sandbox: string }) {
         ) : (
           <p>Loading…</p>
         )}
-        <div>{editing && <Editor base={base} id={editing} onDone={() => setEditing(null)} onStatus={setStatus} />}</div>
+        <div>
+          {editing && <Editor key={editing} base={base} id={editing} onDone={() => setEditing((open) => (open === editing ? null : open))} onStatus={setStatus} />}
+        </div>
       </div>
       <p role="status">{status}</p>
     </section>
