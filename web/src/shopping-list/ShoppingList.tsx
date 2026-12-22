@@ -26,8 +26,13 @@ export function ShoppingList({ sandbox }: { sandbox: string }) {
   }, [base]);
 
   async function send(id: string, op: Op) {
-    if (op.kind === 'remove') await fetch(`${base}/shopping/${id}`, { method: 'DELETE' });
-    else await fetch(`${base}/shopping/${id}`, sendJson('PATCH', { done: op.done }));
+    try {
+      if (op.kind === 'remove') await fetch(`${base}/shopping/${id}`, { method: 'DELETE' });
+      else await fetch(`${base}/shopping/${id}`, sendJson('PATCH', { done: op.done }));
+    } catch {
+      // Caught here, or every later change to this item would be skipped.
+      setStatus('Could not save a change. Reload the page to see the saved list.');
+    }
   }
 
   function change(key: string, op: Op) {
