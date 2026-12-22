@@ -26,11 +26,13 @@ class TileBoundary extends Component<{ name: string; report: Report; children: (
 
 function useData<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState<Error | null>(null);
   useEffect(() => {
     void fetch(url)
       .then((res) => json<T>(res))
-      .then(setData);
+      .then(setData, setError);
   }, [url]);
+  if (error) throw error; // the tile's boundary shows the message, reports it and offers Try again
   return data;
 }
 
