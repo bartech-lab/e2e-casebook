@@ -16,14 +16,14 @@ function urlWith(n: number | null) {
 
 export function Exhibition() {
   const [open, setOpen] = useState<number | null>(fromUrl);
-  const pushed = useRef(false);
+  const pushed = useRef(Boolean(history.state?.painting));
   const dialog = useRef<HTMLDialogElement>(null);
   const last = useRef<number | null>(open);
 
   useEffect(() => {
     const onPop = () => {
       const n = fromUrl();
-      if (n === null) pushed.current = false;
+      pushed.current = Boolean(history.state?.painting);
       setOpen(n);
     };
     addEventListener('popstate', onPop);
@@ -44,6 +44,8 @@ export function Exhibition() {
   function show(n: number) {
     history.pushState(history.state, '', urlWith(n));
     pushed.current = true;
+    // The mark belongs to the history step, so a reload and the Forward button keep it.
+    history.replaceState({ ...history.state, painting: true }, '');
     setOpen(n);
   }
 
