@@ -49,9 +49,10 @@ export function createBarber() {
         const h = liveHold(s, slot);
         if (s.booked.has(slot) || (h && h.owner !== name)) return reply.code(409).send({ error: 'taken' });
         for (const [id, other] of s.holds) if (other.owner === name && id !== slot) s.holds.delete(id);
-        const hold = { owner: name, expiresAt: now(s) + HOLD_MS };
-        s.holds.set(slot, hold);
-        return { serverNow: now(s), expiresAt: hold.expiresAt };
+        const serverNow = now(s);
+        const expiresAt = serverNow + HOLD_MS;
+        s.holds.set(slot, { owner: name, expiresAt });
+        return { serverNow, expiresAt };
       });
       scope.post<{ Params: Params; Body: { slot?: unknown } }>('/barber/bookings', async (req, reply) => {
         const s = of(req.params.sandbox);
