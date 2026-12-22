@@ -22,12 +22,13 @@ export function QuickInvoice({ sandbox }: { sandbox: string }) {
       setMessage('Add a customer and at least one line.');
       return;
     }
+    setMessage('');
     const res = await fetch(`/api/s/${sandbox}/quick-invoices`, sendJson('POST', {
       customer: customer.trim(),
       lines: filled.map((l) => ({ item: l.item.trim(), quantity: Number(l.quantity) })),
       notes,
-    }));
-    setMessage(res.ok ? `Invoice ${((await res.json()) as { number: number }).number} saved.` : 'Could not save the invoice.');
+    })).catch(() => null);
+    setMessage(res?.ok ? `Invoice ${((await res.json()) as { number: number }).number} saved.` : 'Could not save the invoice.');
   }
 
   return (

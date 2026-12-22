@@ -54,10 +54,11 @@ export function ProfilePhoto({ sandbox }: { sandbox: string }) {
   }, [image, turns]);
 
   async function save() {
+    setMessage('');
     const blob = await new Promise<Blob>((resolve) => square().toBlob((b) => resolve(b!), 'image/png'));
-    const res = await fetch(`/api/s/${sandbox}/avatar`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: blob });
-    setMessage(res.ok ? 'Profile photo saved.' : 'Could not save the photo.');
-    if (res.ok) setSaved((n) => n + 1);
+    const res = await fetch(`/api/s/${sandbox}/avatar`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: blob }).catch(() => null);
+    setMessage(res?.ok ? 'Profile photo saved.' : 'Could not save the photo.');
+    if (res?.ok) setSaved((n) => n + 1);
   }
 
   return (
