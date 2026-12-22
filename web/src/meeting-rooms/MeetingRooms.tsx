@@ -41,12 +41,14 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
       const res = await fetch(`${base}/room-bookings`, sendJson('POST', { time }));
       if (!res.ok) {
         setStatus(res.status === 409 ? `${time} is already taken.` : 'Could not book the room. Nothing was booked.');
+        if (res.status === 409) await refresh();
         setBusy(false);
         return;
       }
       id = ((await res.json()) as { id: string }).id;
     } catch {
       setStatus('Could not reach the server. Check the list before trying again.');
+      await refresh();
       setBusy(false);
       return;
     }
