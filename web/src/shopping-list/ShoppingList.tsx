@@ -18,8 +18,10 @@ export function ShoppingList({ sandbox }: { sandbox: string }) {
     void fetch(`${base}/shopping`)
       .then((r) => r.json())
       .then((d: { items: { id: string; name: string; done: boolean }[] }) => {
+        // Items added while the list was on its way stay on screen as they are.
+        const known = new Set(ids.current.values());
         for (const i of d.items) ids.current.set(i.id, i.id);
-        setItems(d.items.map((i) => ({ ...i, key: i.id })));
+        setItems((l) => [...d.items.filter((i) => !known.has(i.id)).map((i) => ({ ...i, key: i.id })), ...l]);
       });
   }, [base]);
 
@@ -56,6 +58,8 @@ export function ShoppingList({ sandbox }: { sandbox: string }) {
           return null;
         }
         ids.current.set(key, id);
+        // The list may have brought this item before its own answer: show it once.
+        setItems((l) => l.filter((i) => i.key !== id));
         setItems((l) => l.map((i) => (i.key === key ? { ...i, id } : i)));
         return id;
       });
