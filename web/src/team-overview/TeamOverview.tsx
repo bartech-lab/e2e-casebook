@@ -24,7 +24,10 @@ export function TeamOverview({ sandbox }: { sandbox: string }) {
 
   async function get(path: string) {
     const call = () => fetch(`${api}${path}`, { headers: { authorization: `Bearer ${tokens.current?.access}` } });
+    const sent = tokens.current?.access;
     let res = await call();
+    // The token was renewed while this request was on its way: ask again with the new one.
+    if (res.status === 401 && tokens.current?.access !== sent) res = await call();
     if (res.status === 401) {
       renewing.current ??= renew().finally(() => (renewing.current = null));
       await renewing.current;
