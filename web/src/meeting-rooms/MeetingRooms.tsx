@@ -8,7 +8,7 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
-  const [pending, setPending] = useState<{ id: string; time: string } | null>(null);
+  const [made, setMade] = useState<{ id: string; time: string; invited: boolean }[]>([]);
 
   async function refresh() {
     try {
@@ -55,7 +55,7 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
     setSlots((list) => list.map((s) => (s.time === time ? { ...s, booked: true } : s)));
     const inviteOk = await sendInvite(id);
     const listOk = await refresh();
-    setPending(inviteOk ? null : { id, time });
+    setMade((list) => [...list, { id, time, invited: inviteOk }]);
     setStatus(
       `Room booked for ${time}.` +
         (inviteOk ? ' Invite sent.' : ' The calendar invite could not be sent.') +
@@ -67,7 +67,7 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
   async function resend(p: { id: string; time: string }) {
     setBusy(true);
     const ok = await sendInvite(p.id);
-    setPending(ok ? null : p);
+    if (ok) setMade((list) => list.map((b) => (b.id === p.id ? { ...b, invited: true } : b)));
     setStatus(ok ? `Invite sent for ${p.time}.` : 'The calendar invite could not be sent.');
     setBusy(false);
   }
@@ -89,10 +89,13 @@ export function MeetingRooms({ sandbox }: { sandbox: string }) {
         ))}
       </ul>
       <p role="status">{status}</p>
-      {pending && (
-        <button type="button" disabled={busy} onClick={() => void resend(pending)}>
-          Send invite again
-        </button>
+      {made.map(
+        (pending, i) =>
+          !pending.invited && (
+            <button key={pending.id} type="button" disabled={busy} onClick={() => void resend(pending)}>
+              Send invite again{i < made.length - 1 && ` for ${pending.time}`}
+            </button>
+          ),
       )}
     </section>
   );
