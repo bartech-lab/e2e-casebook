@@ -46,9 +46,10 @@ export function Drive() {
       if (!menuBox.current?.contains(e.target as Node)) closeMenu(false);
     };
     const start = { x: scrollX, y: scrollY };
-    const onScroll = (e: Event) => {
-      if (e.target === document && scrollX === start.x && scrollY === start.y) return;
-      closeMenu(false);
+    // Only a scroll of the page moves the file away from its menu. The sidebar scrolls too, by itself when
+    // the page opens.
+    const onScroll = () => {
+      if (scrollX !== start.x || scrollY !== start.y) closeMenu(false);
     };
     addEventListener('pointerdown', onDown, true);
     addEventListener('scroll', onScroll, true);
