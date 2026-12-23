@@ -17,7 +17,10 @@ export function TeamOverview({ sandbox }: { sandbox: string }) {
   const [ended, setEnded] = useState(false);
 
   async function renew() {
-    const res = await fetch(`${api}/team-auth/refresh`, sendJson('POST', { refresh: tokens.current?.refresh }));
+    if (!tokens.current) throw new SessionEnded();
+    const res = await fetch(`${api}/team-auth/refresh`, sendJson('POST', { refresh: tokens.current.refresh }));
+    // The session has ended: without tokens, a panel that answers later does not try to renew it again.
+    if (res.status === 401) tokens.current = null;
     if (!res.ok) throw new SessionEnded();
     tokens.current = (await res.json()) as Tokens;
   }
@@ -27,7 +30,7 @@ export function TeamOverview({ sandbox }: { sandbox: string }) {
     const sent = tokens.current?.access;
     let res = await call();
     // The token was renewed while this request was on its way: ask again with the new one.
-    if (res.status === 401 && tokens.current?.access !== sent) res = await call();
+    if (res.status === 401 && tokens.current && tokens.current.access !== sent) res = await call();
     if (res.status === 401) {
       renewing.current ??= renew().finally(() => (renewing.current = null));
       await renewing.current;
