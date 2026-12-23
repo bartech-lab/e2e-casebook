@@ -12,20 +12,34 @@ class SessionEnded extends Error {}
 export function TeamOverview({ sandbox }: { sandbox: string }) {
   const api = `/api/s/${sandbox}`;
   const tokens = useRef<Tokens | null>(null);
+  const signedIn = useRef<Promise<void> | null>(null);
   const renewing = useRef<Promise<void> | null>(null);
   const [items, setItems] = useState<Record<string, string[] | 'failed'>>({});
   const [ended, setEnded] = useState(false);
+
+  async function signIn() {
+    const res = await fetch(`${api}/team-auth/sign-in`, { method: 'POST' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    tokens.current = await res.json();
+  }
 
   async function renew() {
     if (!tokens.current) throw new SessionEnded();
     const res = await fetch(`${api}/team-auth/refresh`, sendJson('POST', { refresh: tokens.current.refresh }));
     // The session has ended: without tokens, a panel that answers later does not try to renew it again.
     if (res.status === 401) tokens.current = null;
-    if (!res.ok) throw new SessionEnded();
+    if (!res.ok) throw res.status === 401 ? new SessionEnded() : new Error(`HTTP ${res.status}`);
     tokens.current = (await res.json()) as Tokens;
   }
 
   async function get(path: string) {
+    // A click can come before the page has signed in, so every request waits for the sign-in. A failed one is
+    // tried again on the next click.
+    signedIn.current ??= signIn().catch((error) => {
+      signedIn.current = null;
+      throw error;
+    });
+    await signedIn.current;
     const call = () => fetch(`${api}${path}`, { headers: { authorization: `Bearer ${tokens.current?.access}` } });
     const sent = tokens.current?.access;
     let res = await call();
@@ -56,10 +70,8 @@ export function TeamOverview({ sandbox }: { sandbox: string }) {
   }
 
   useEffect(() => {
-    void (async () => {
-      tokens.current = (await (await fetch(`${api}/team-auth/sign-in`, { method: 'POST' })).json()) as Tokens;
-      await loadAll();
-    })();
+    signedIn.current = null;
+    void loadAll();
   }, [sandbox]);
 
   return (
