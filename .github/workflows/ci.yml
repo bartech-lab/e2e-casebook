@@ -58,6 +58,7 @@ jobs:
           cache-dependency-path: solutions/package-lock.json
       - run: docker compose up --build --wait
       - run: npm ci
+      - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - run: docker compose logs
