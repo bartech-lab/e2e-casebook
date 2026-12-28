@@ -13,6 +13,7 @@ test('the page keeps polling while running and offers only the actions that fit'
     return route.fulfill({ json: { exports: [current] } });
   });
 
+  await page.clock.install();
   await join(page, sandbox, 'alice', 'exports');
   const item = page.getByRole('listitem', { name: 'Export #1' });
   await expect(item.getByRole('progressbar')).toHaveAttribute('value', '30');
@@ -23,6 +24,7 @@ test('the page keeps polling while running and offers only the actions that fit'
   await expect(item.getByRole('button', { name: 'Retry' })).toBeVisible();
   await expect(item.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
   const settled = gets;
-  await page.waitForTimeout(1_500);
-  expect(gets, 'polling must stop once nothing is running').toBe(settled);
+  await page.clock.runFor(10_000);
+  await page.evaluate((url) => fetch(url), `/api/s/${sandbox.id}/exports`);
+  expect(gets, 'polling must stop once nothing is running: the only request after that is the one of this test').toBe(settled + 1);
 });

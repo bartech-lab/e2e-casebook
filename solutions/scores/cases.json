@@ -212,8 +212,8 @@
     ]
   },
   "export-job": {
-    "app": "2e0a9ad",
-    "date": "2026-10-22",
+    "app": "abef1d8",
+    "date": "2026-12-28",
     "runs": 10,
     "workers": 4,
     "approaches": [
@@ -232,10 +232,10 @@
       ],
       [
         "Median time, clean build",
-        "5,487 ms",
-        "5,200 ms",
-        "3,983 ms",
-        "1,451 ms"
+        "5,541 ms",
+        "4,820 ms",
+        "2,497 ms",
+        "1,202 ms"
       ],
       [
         "Cancel does not stop the job",

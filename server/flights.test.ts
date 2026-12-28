@@ -31,7 +31,9 @@ test('an aborted flight search counts as aborted, not completed, and clear reset
   for (let i = 0; i < 100 && flights.stats('a').started === 0; i++) await new Promise((r) => setTimeout(r, 5));
   controller.abort();
   await request;
-  await new Promise((r) => setTimeout(r, 450));
+  // A search of the same length that starts now is answered only after the aborted one would be.
+  assert.equal(flights.setPace('b', 300), true);
+  await f.inject({ url: '/api/s/b/flights?from=WAW&to=LHR' });
   assert.deepEqual(flights.stats('a'), { started: 1, completed: 0, aborted: 1 });
   flights.clear('a');
   assert.deepEqual(flights.stats('a'), { started: 0, completed: 0, aborted: 0 });

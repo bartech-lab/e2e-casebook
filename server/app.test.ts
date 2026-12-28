@@ -120,14 +120,9 @@ function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise<T> {
   });
 }
 
-// returns true if promise resolved within ms
-async function settlesWithin(p: Promise<unknown>, ms: number): Promise<boolean> {
-  let done = false;
-  p.then(() => {
-    done = true;
-  });
-  await new Promise((r) => setTimeout(r, ms));
-  return done;
+// A socket that the server has closed gets no more messages, so one that is posted now and arrives shows that it is open.
+function waitWhileOpen(c: Client, n: number, label: string): Promise<any[]> {
+  return Promise.race([c.waitFor(n), c.closed.then((code) => assert.fail(`${label}, but it closed with ${code}`))]);
 }
 
 // ---- basics ----
@@ -306,8 +301,9 @@ test('WS connect replays stored messages with seq > since in order, then ready',
     { type: 'msg', seq: 3, name: 'a', text: 'm3' },
     { type: 'ready' },
   ]);
-  await new Promise((r) => setTimeout(r, 100));
-  assert.equal(c.msgs.length, 3, 'no duplicates or extra messages after ready');
+  await post(app, sb, { name: 'a', text: 'm4' });
+  await c.waitFor(4);
+  assert.deepEqual(c.msgs.slice(3), [{ type: 'msg', seq: 4, name: 'a', text: 'm4' }], 'no duplicates or extra messages after ready');
 });
 
 test('live broadcast after ready reaches all sockets in that sandbox with the posted message', async (t) => {
@@ -433,10 +429,9 @@ test('reset leaves other sandboxes untouched (messages, seq, sockets)', async (t
   await withTimeout(ca.closed, 2000, 'a closed');
 
   assert.equal((await list(app, b)).length, 2);
-  assert.equal(await settlesWithin(cb.closed, 150), false, 'b socket must stay open');
   const next = await post(app, b, { name: 'y', text: 'b3' });
   assert.equal(next.json().seq, 3);
-  const got = await cb.waitFor(2);
+  const got = await waitWhileOpen(cb, 2, 'b socket must stay open');
   assert.deepEqual(got[1], { type: 'msg', seq: 3, name: 'y', text: 'b3' });
   assert.equal(got.some((m) => m.type === 'reset'), false);
 });
@@ -509,8 +504,9 @@ test('seed with invalid entry in the middle stores nothing and broadcasts nothin
   });
   assert.equal(res.statusCode, 400);
   assert.deepEqual(await list(app, sb), []);
-  await new Promise((r) => setTimeout(r, 100));
-  assert.equal(c.msgs.length, 1, 'only ready, no msg broadcasts');
+  await post(app, sb, { name: 'a', text: 'good' });
+  await c.waitFor(2);
+  assert.deepEqual(c.msgs, [{ type: 'ready' }, { type: 'msg', seq: 1, name: 'a', text: 'good' }], 'the rejected seed was broadcast');
 });
 
 test('seed rejects non-string and oversized text entries (501) but accepts 500', async (t) => {
@@ -568,11 +564,11 @@ test('dropSockets by name terminates only that name in that sandbox', async (t) 
   const res = await app.inject({ method: 'POST', url: `/__test__/s/${a}/fault`, payload: { dropSockets: 'alice' } });
   assert.equal(res.statusCode, 200);
   await withTimeout(alice.closed, 2000, 'alice closed');
-  assert.equal(await settlesWithin(bob.closed, 150), false, 'bob must stay open');
-  assert.equal(await settlesWithin(aliceOther.closed, 10), false, 'alice in other sandbox must stay open');
   await post(app, a, { name: 'z', text: 'still works' });
-  const got = await bob.waitFor(2);
+  const got = await waitWhileOpen(bob, 2, 'bob must stay open');
   assert.deepEqual(got[1], { type: 'msg', seq: 1, name: 'z', text: 'still works' });
+  await post(app, b, { name: 'z', text: 'here too' });
+  await waitWhileOpen(aliceOther, 2, 'alice in other sandbox must stay open');
 });
 
 test("dropSockets 'all' terminates every socket in that sandbox only", async (t) => {
@@ -591,7 +587,8 @@ test("dropSockets 'all' terminates every socket in that sandbox only", async (t)
   assert.equal(res.statusCode, 200);
   await withTimeout(a1.closed, 2000, 'a1 closed');
   await withTimeout(a2.closed, 2000, 'a2 closed');
-  assert.equal(await settlesWithin(b1.closed, 150), false, 'other sandbox socket must stay open');
+  await post(app, b, { name: 'z', text: 'still works' });
+  await waitWhileOpen(b1, 2, 'other sandbox socket must stay open');
 });
 
 test('broadcastDelayMs delays broadcasts in that sandbox only', async (t) => {

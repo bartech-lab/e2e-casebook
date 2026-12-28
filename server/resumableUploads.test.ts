@@ -39,20 +39,19 @@ test('a video sent in parts is listed with the hash of the whole file', async (t
 
 test('the server does not keep the bytes of an uploaded video in memory', async (t) => {
   setFlagsFromString('--expose_gc');
-  const used = async () => {
-    // Freed buffers leave the count only a moment after the collection.
-    for (let n = 0; n < 5; n++) {
-      runInNewContext('gc')();
-      await new Promise((done) => setTimeout(done, 20));
-    }
-    return process.memoryUsage().arrayBuffers;
-  };
+  const gc = runInNewContext('gc') as () => void;
   const { start, send, files } = await setup(t);
   const part = Buffer.alloc(PART, 7);
-  const before = await used();
   const id = await start('long.mp4', 20 * PART);
   for (let n = 0; n < 20; n++) assert.equal((await send(id, n * PART, part)).statusCode, 200);
   assert.equal((await files()).length, 1);
-  const grown = (await used()) - before;
-  assert.ok(grown < 10 * PART, `a 20 MB video left ${(grown / PART).toFixed(1)} MB in memory`);
+  // Freed buffers leave the count only a moment after the collection. All buffers of this process together stay under the limit.
+  const end = Date.now() + 5000;
+  for (;;) {
+    gc();
+    const used = process.memoryUsage().arrayBuffers;
+    if (used < 15 * PART) break;
+    assert.ok(Date.now() < end, `${(used / PART).toFixed(1)} MB still in memory 5 s after a 20 MB video`);
+    await new Promise(setImmediate);
+  }
 });

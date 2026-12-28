@@ -290,8 +290,14 @@ test('manual mode does not advance by itself; manual false restores automatic ad
   const base = await listen(app);
   const first = await start(app, sb);
   const idle = await openLive(t, base, sb, first.id);
-  await new Promise((r) => setTimeout(r, 250));
-  assert.deepEqual(parse(idle.text()).frames, []);
+  // An automatic import that starts now moves only after this one would have.
+  const other = (await app.inject({ method: 'POST', url: '/api/sandboxes' })).json().id as string;
+  const automatic = await openLive(t, base, other, (await start(app, other)).id);
+  await until('automatic import of another sandbox moves', () => parse(automatic.text()).frames.length >= 1);
+  await step(app, sb, 1);
+  await hook(app, sb, 'import-drop');
+  await until('manual stream ended', () => idle.ended());
+  assert.deepEqual(parse(idle.text()).frames, expectedFrames(1), 'only the step by hand may show');
   await manual(app, sb, false);
   const second = await start(app, sb);
   const live = await openLive(t, base, sb, second.id);

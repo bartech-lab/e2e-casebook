@@ -26,8 +26,10 @@ test('a cancelled export stops where it was', async ({ page, sandbox }) => {
   await expect(job.getByTestId('export-status')).toHaveText('Cancelled');
 
   const atCancel = (await sandbox.exportJob(1)).progress;
-  // Proving that something does not happen needs a wait: three step lengths.
-  await page.waitForTimeout(900);
+  // A second export started now has the same step length: once it has moved, a cancelled one still at work would have too.
+  await page.getByRole('button', { name: 'Export board as CSV' }).click();
+  await expect(page.getByRole('listitem', { name: 'Export #2' })).toBeVisible();
+  await expect.poll(async () => (await sandbox.exportJob(2)).progress).toBeGreaterThan(0);
   expect((await sandbox.exportJob(1)).progress, 'progress after cancel').toBe(atCancel);
   await expect(job.getByRole('link', { name: 'Download CSV' })).toHaveCount(0);
 });

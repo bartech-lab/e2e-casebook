@@ -649,8 +649,9 @@ test('fault tokenTtlMs 0 makes new links expire immediately; earlier links unaff
   const early = await requestLink(app, sb, 'a@example.com');
   const f = await hook(app, sb, 'fault', { auth: { tokenTtlMs: 0 } });
   assert.equal(f.statusCode, 200, f.body);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const expired = await requestLink(app, sb, 'b@example.com');
-  await new Promise((r) => setTimeout(r, 20));
+  t.mock.timers.tick(1);
   const r = await app.inject({ method: 'GET', url: verifyPath(expired.link) });
   assert.equal(r.headers.location, `/s/${sb}/account?error=invalid-link`, 'ttl 0 token still accepted');
   assert.equal(cookieNamed(r, `epg_session_${sb}`), undefined);

@@ -482,12 +482,16 @@ test('reset restores default cards, clears faults and export settings, removes e
   assert.equal((await api(app, sb, 'GET', `/exports/${running.id}`)).statusCode, 404, 'running job still reachable after reset');
   assert.equal((await getCard(app, sb2, 2)).title, 'other edited', 'reset touched another sandbox');
 
+  const startedAt = performance.now();
   const fresh = await startExport(app, sb);
   assert.equal(fresh.id, 1, 'export ids should restart at 1 after reset');
-  await new Promise((r) => setTimeout(r, 150));
-  const e = await getExport(app, sb, fresh.id);
+  const e = await until('the first step with the default stepMs 500', async () => {
+    const now = await getExport(app, sb, fresh.id);
+    return (now.progress > 0 || now.status !== 'running') && now;
+  });
   assert.equal(e.status, 'running', `export settings survived reset (stepMs/failAtStep): ${JSON.stringify(e)}`);
-  assert.ok(e.progress <= 10, `stepMs should be back to default 500, progress=${e.progress}`);
+  const firstStep = performance.now() - startedAt;
+  assert.ok(firstStep >= 490, `stepMs should be back to default 500, the first step came after ${Math.round(firstStep)} ms`);
 });
 
 test('reset stops a running job: it does not reappear nor progress later', async (t) => {
@@ -495,7 +499,10 @@ test('reset stops a running job: it does not reappear nor progress later', async
   await fault(app, sb, { exports: { stepMs: 10 } });
   await startExport(app, sb);
   await hook(app, sb, 'reset', {});
-  await new Promise((r) => setTimeout(r, 150));
+  // An export with the same step length that starts now is done only after the old one would be.
+  const other = await newSandbox(app);
+  await fault(app, other, { exports: { stepMs: 10 } });
+  await waitStatus(app, other, (await startExport(app, other)).id, 'done');
   const list = await api(app, sb, 'GET', '/exports');
   assert.deepEqual(list.json().exports, []);
 });
@@ -548,7 +555,9 @@ test('cancel stops progress; second cancel is 409; cancel of done is 409; file o
   assert.equal(c.json().status, 'cancelled');
   const frozen = (await getExport(app, sb, e.id)).progress;
   assert.ok(frozen < 100);
-  await new Promise((r) => setTimeout(r, 200));
+  // An export with the same step length that starts now moves only after the cancelled one would have.
+  const later = await startExport(app, sb);
+  await until('a later export moves', async () => (await getExport(app, sb, later.id)).progress > 0);
   const after = await getExport(app, sb, e.id);
   assert.equal(after.status, 'cancelled');
   assert.equal(after.progress, frozen, 'progress advanced after cancel');
@@ -579,7 +588,7 @@ test('retry of cancelled creates a new job and leaves the old one unchanged', as
   assert.equal(n.progress, 0);
   assert.equal(n.retryOf, a.id);
   assert.equal(n.error, null);
-  await new Promise((r) => setTimeout(r, 150));
+  await until('the retry moves', async () => (await getExport(app, sb, n.id)).progress > 0);
   assert.deepEqual(await getExport(app, sb, a.id), oldBefore, 'old job mutated by retry');
   const list = (await api(app, sb, 'GET', '/exports')).json().exports;
   assert.deepEqual(list.map((e: any) => e.id), [3, 2, 1]);
@@ -604,11 +613,10 @@ test('failAtStep 3 fails with progress 20, failRuns 1 means the next run succeed
   assert.equal(typeof failed.error, 'string');
   assert.ok(failed.error.length > 0, 'error must be non-empty');
   assert.equal((await api(app, sb, 'GET', `/exports/${e1.id}/file`)).statusCode, 409);
-  await new Promise((r) => setTimeout(r, 100));
-  assert.equal((await getExport(app, sb, e1.id)).progress, 20, 'failed job progressed');
   const e2 = await startExport(app, sb);
   const ok = await waitStatus(app, sb, e2.id, 'done');
   assert.equal(ok.progress, 100, 'second run should succeed with failRuns default 1');
+  assert.equal((await getExport(app, sb, e1.id)).progress, 20, 'failed job progressed');
   const rt = await api(app, sb, 'POST', `/exports/${e1.id}/retry`);
   assert.equal(rt.statusCode, 201, rt.body);
   assert.equal(rt.json().retryOf, e1.id);

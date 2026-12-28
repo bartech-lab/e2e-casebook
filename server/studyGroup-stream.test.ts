@@ -284,10 +284,9 @@ test('a repeat signal at about 2 s restarts the 3 s expiry', async (t) => {
   await sleep(2000);
   const t1 = Date.now();
   await typing(base, sb, 'Ola');
-  await sleep(1500);
-  assert.equal(s.frames().length, 3, 'must still be typing 3.5 s after the first signal');
   assert.deepEqual(await s.next('expiry after repeat', 6000), { event: 'typing', data: [] });
   const elapsed = Date.now() - t1;
   assert.ok(elapsed >= 2500 && elapsed <= 4500, `expired ${elapsed} ms after the last signal`);
+  assert.equal(s.frames().length, 4, 'the repeat signal itself must not broadcast');
   assert.equal(await signals(base, sb), 2);
 });
