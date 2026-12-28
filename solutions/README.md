@@ -8,7 +8,8 @@ An approach **catches** a bug only when it fails in all 10 runs on the buggy bui
 10 on the clean build. Anything in between is `flaky`, and a failing clean build is
 `unstable baseline`; neither counts.
 
-The other cases in the app stay unsolved here on purpose, so they still work as exercises.
+These 12 are a selection: every case in the app has a worked solution, kept in a private repository
+so that the others still work as exercises.
 
 ## Cases
 
