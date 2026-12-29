@@ -1,4 +1,4 @@
-(async () => {
+void (async () => {
   const form = document.getElementById('nl-form');
   if (!form || form.dataset.wired) return;
   form.dataset.wired = '1';

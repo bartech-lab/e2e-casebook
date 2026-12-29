@@ -2,7 +2,7 @@ const sandbox = new URLSearchParams(location.search).get('sandbox');
 const note = document.getElementById('note');
 const list = document.getElementById('list');
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) void navigator.serviceWorker.register('sw.js');
 
 fetch(`/api/s/${sandbox}/bus`)
   .then(async (res) => {

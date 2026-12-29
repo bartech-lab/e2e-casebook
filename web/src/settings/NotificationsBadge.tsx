@@ -7,7 +7,7 @@ export function NotificationsBadge({ sandbox }: { sandbox: string }) {
   useEffect(() => {
     const abort = new AbortController();
     let after: number | undefined;
-    (async () => {
+    void (async () => {
       while (!abort.signal.aborted) {
         try {
           const query = after === undefined ? '' : `?after=${after}`;
