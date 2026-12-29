@@ -18,8 +18,9 @@ export async function applyCode(page: Page, code: string) {
   await expect(page.getByText('Code SAVE10 applied.')).toBeVisible();
 }
 
+// No role or label ties an amount to its term, so only CSS can say "the amount after this term".
 export const summary = (page: Page, term: string) =>
-  page.locator('dl[aria-label="Summary"]').locator(`dt:text-is("${term}") + dd`);
+  page.getByLabel('Summary', { exact: true }).locator(`dt:text-is("${term}") + dd`);
 
 export async function placeOrder(page: Page) {
   await page.getByRole('button', { name: 'Place order', exact: true }).click();

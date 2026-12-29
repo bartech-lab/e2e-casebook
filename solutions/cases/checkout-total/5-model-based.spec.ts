@@ -1,6 +1,7 @@
 import fc from 'fast-check';
 import { expect, test } from '../fixtures.ts';
 import { join, failsAsShipped } from '../common.ts';
+import { summary } from './helpers.ts';
 import type { Page } from '@playwright/test';
 
 const PRODUCTS = { Notebook: 1250, Pen: 399, Backpack: 8900 } as const;
@@ -21,7 +22,6 @@ const step: fc.Arbitrary<Step> = fc.oneof(
 );
 
 const pln = (g: number) => `${(g / 100).toFixed(2)} PLN`;
-const summary = (page: Page, label: string) => page.locator(`dl[aria-label="Summary"] dt:text-is("${label}") + dd`);
 
 function quote(cart: Map<Product, number>, code: boolean) {
   const subtotal = [...cart].reduce((sum, [p, q]) => sum + PRODUCTS[p] * q, 0);
