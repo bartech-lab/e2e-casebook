@@ -8,5 +8,5 @@ test.beforeEach(async ({ shared }) => {
 test('reset the shared sandbox, then create "Release checklist" and count @naive', async ({ page, shared }) => {
   await openBoard(page, shared);
   await createCard(page, 'Release checklist');
-  await expect(page.getByTestId('card-count')).toHaveText('5 cards');
+  await expect(page.getByText('5 cards', { exact: true })).toBeVisible();
 });

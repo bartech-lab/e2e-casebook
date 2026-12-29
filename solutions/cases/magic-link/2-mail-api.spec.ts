@@ -11,5 +11,5 @@ test('request the link in the page, read it from the mail API', async ({ page, r
   const [latest] = (await mail.json()).messages as { to: string; link: string }[];
   expect(latest?.to).toBe('bob@example.com');
   await page.goto(latest!.link);
-  await expect(page.getByTestId('signed-in-as')).toHaveText('Signed in as bob@example.com');
+  await expect(page.getByText('Signed in as bob@example.com', { exact: true })).toBeVisible();
 });

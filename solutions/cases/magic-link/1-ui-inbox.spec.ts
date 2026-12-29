@@ -12,7 +12,7 @@ test('sign in through the test inbox page; the link works once', async ({ page, 
   const link = page.getByRole('article', { name: 'Message', exact: true }).getByRole('link', { name: 'Sign in to e2e-casebook', exact: true });
   const href = await link.getAttribute('href');
   await link.click();
-  await expect(page.getByTestId('signed-in-as')).toHaveText('Signed in as bob@example.com');
+  await expect(page.getByText('Signed in as bob@example.com', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await page.goto(href!);

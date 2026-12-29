@@ -33,7 +33,7 @@ for (const n of [1, 2, 3]) {
     // storageState keeps cookies and localStorage, not sessionStorage, so the name prompt returns.
     await tab.getByLabel('Your name').fill('bob');
     await tab.getByRole('button', { name: 'Join', exact: true }).click();
-    await expect(tab.getByTestId('signed-in-as')).toHaveText('Signed in as bob@example.com');
+    await expect(tab.getByText('Signed in as bob@example.com', { exact: true })).toBeVisible();
     await context.close();
   });
 }

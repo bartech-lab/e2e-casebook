@@ -21,7 +21,7 @@ async function freezeDate(page: Page, iso: string) {
 async function boardWith(page: Page, sandbox: Sandbox, dueDate: string) {
   await sandbox.seedCards([{ title: 'Pay the invoice', dueDate }]);
   await join(page, sandbox, 'alice', 'board');
-  return page.getByRole('listitem').filter({ hasText: 'Pay the invoice' }).getByTestId('due');
+  return page.getByRole('listitem').filter({ hasText: 'Pay the invoice' }).getByTitle(dueDate, { exact: true });
 }
 
 test.describe('Los Angeles', () => {

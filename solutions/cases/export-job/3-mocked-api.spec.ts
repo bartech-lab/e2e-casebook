@@ -20,7 +20,7 @@ test('the page keeps polling while running and offers only the actions that fit'
   await expect(item.getByRole('button', { name: 'Cancel', exact: true })).toBeVisible();
   await expect(item.getByRole('link', { name: 'Download CSV', exact: true })).toHaveCount(0);
 
-  await expect(item.getByTestId('export-status')).toHaveText('Failed', { timeout: 5_000 });
+  await expect(item.getByText('Failed', { exact: true })).toBeVisible({ timeout: 5_000 });
   await expect(item.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await expect(item.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
   const settled = gets;

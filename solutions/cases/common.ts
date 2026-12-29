@@ -23,7 +23,7 @@ export async function joinChat(page: Page, sandbox: Sandbox, name: string) {
   await page.goto(sandbox.url);
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Join', exact: true }).click();
-  await expect(page.getByTestId('connection')).toHaveAttribute('data-state', 'open');
+  await expect(page.getByText('Connection: open', { exact: true })).toBeVisible();
 }
 
 export async function send(page: Page, text: string) {

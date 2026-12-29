@@ -6,5 +6,5 @@ test('sign in through the login hook and a cookie, without mail', async ({ page,
   const { cookie } = (await res.json()) as { cookie: { name: string; value: string } };
   await page.context().addCookies([{ ...cookie, url: baseURL! }]);
   await join(page, sandbox, 'bob', 'account');
-  await expect(page.getByTestId('signed-in-as')).toHaveText('Signed in as bob@example.com');
+  await expect(page.getByText('Signed in as bob@example.com', { exact: true })).toBeVisible();
 });
