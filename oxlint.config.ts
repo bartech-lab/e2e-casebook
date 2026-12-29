@@ -39,8 +39,7 @@ export default defineConfig({
   jsPlugins: ['eslint-plugin-playwright', { name: 'own', specifier: './lint/own-tests.js' }],
   env: { browser: true, node: true },
   options: { typeAware: true, reportUnusedDisableDirectives: 'error' },
-  // Of the app in server/ and web/, only the tests are checked so far.
-  ignorePatterns: ['**/node_modules/**', 'dist/**', 'solutions/benchmark/runs/**', 'server/**', 'web/**', '!server/**/*.test.ts', '!web/**/*.test.ts'],
+  ignorePatterns: ['**/node_modules/**', 'dist/**', 'solutions/benchmark/runs/**'],
   rules: {
     ...on(
       'array-callback-return', 'no-async-promise-executor', 'no-alert', 'no-cond-assign', 'no-constant-binary-expression', 'no-constant-condition', 'no-dupe-else-if',
@@ -60,6 +59,7 @@ export default defineConfig({
     'typescript/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }],
   },
   overrides: [
+    { files: ['web/public/**/*.js'], rules: on('getter-return', 'no-undef') }, // in TypeScript the compiler does both
     { files: ['e2e/**/*.ts', 'solutions/cases/**/*.ts'], rules: { ...playwright, ...own } },
     { files: ['e2e/**/*.spec.ts', 'solutions/cases/**/*.spec.ts'], rules: off('own/no-expect-in-helper') },
     { files: ['**/playwright.config.ts'], rules: on('own/no-global-retries') },
