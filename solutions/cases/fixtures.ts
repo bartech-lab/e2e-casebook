@@ -4,7 +4,6 @@ import {
   type APIRequestContext,
   type BrowserContext,
   type BrowserContextOptions,
-  type Page,
   type Request,
 } from '@playwright/test';
 import { sharedSandbox, writesInFlight } from './common.ts';
