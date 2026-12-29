@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const join = async (page: Page) => {
   await page.getByLabel('Your name').fill('shell');
-  await page.getByRole('button', { name: 'Join' }).click();
+  await page.getByRole('button', { name: 'Join', exact: true }).click();
   await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
 };
 
@@ -18,7 +18,7 @@ test('the shell works when the browser blocks storage', async ({ page, request }
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-ui', 'dark');
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
@@ -34,7 +34,7 @@ test('shell controls are not found by getByLabel', async ({ page, request }) => 
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
   await join(page);
-  await expect(page.getByRole('navigation', { name: 'Sandbox' }).getByLabel(/./)).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Sandbox', exact: true }).getByLabel(/./)).toHaveCount(0);
 });
 
 test('the first Tab reaches a skip link that leads past the navigation', async ({ page, request }) => {
@@ -44,7 +44,7 @@ test('the first Tab reaches a skip link that leads past the navigation', async (
   await page.reload();
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
-  const skip = page.getByRole('link', { name: 'Skip to the page' });
+  const skip = page.getByRole('link', { name: 'Skip to the page', exact: true });
   await page.keyboard.press('Tab');
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport({ ratio: 1 });
@@ -62,17 +62,17 @@ test('the sandbox navigation is a landmark of its own, outside main', async ({ p
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
   await join(page);
-  await expect(page.getByRole('navigation', { name: 'Sandbox' })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('navigation', { name: 'Sandbox' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Sandbox', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('navigation', { name: 'Sandbox', exact: true })).toHaveCount(0);
 });
 
 test('Jump to a case finds a case by number and topic, and goes there', async ({ page, request }) => {
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
   await join(page);
-  const nav = page.getByRole('navigation', { name: 'Sandbox' });
-  await page.getByRole('button', { name: 'Jump to a case' }).click();
-  const finder = page.getByRole('dialog', { name: 'Jump to a case' });
+  const nav = page.getByRole('navigation', { name: 'Sandbox', exact: true });
+  await page.getByRole('button', { name: 'Jump to a case', exact: true }).click();
+  const finder = page.getByRole('dialog', { name: 'Jump to a case', exact: true });
   await expect(finder.getByLabel('Case, number or topic')).toBeFocused();
   await finder.getByLabel('Case, number or topic').fill('92');
   await expect(finder.getByRole('link')).toHaveCount(1);
@@ -80,7 +80,7 @@ test('Jump to a case finds a case by number and topic, and goes there', async ({
   await expect(finder).toBeHidden();
   await expect(page).toHaveURL(new RegExp(`/s/${id}/product-tabs`));
   const linksBefore = await nav.getByRole('link').count();
-  await page.getByRole('button', { name: 'Jump to a case' }).click();
+  await page.getByRole('button', { name: 'Jump to a case', exact: true }).click();
   await finder.getByLabel('Case, number or topic').fill('board');
   await expect(finder.getByRole('link', { name: /Concurrent edit/ })).toBeVisible();
   await expect(finder.getByRole('link', { name: /Playlist/ })).toHaveCount(0);

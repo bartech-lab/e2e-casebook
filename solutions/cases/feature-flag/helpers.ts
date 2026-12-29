@@ -3,14 +3,14 @@ import { column } from '../common.ts';
 
 export async function createCardInline(page: Page, title: string) {
   await page.getByLabel('New card title').fill(title);
-  await page.getByRole('button', { name: 'Add card' }).click();
+  await page.getByRole('button', { name: 'Add card', exact: true }).click();
 }
 
 export async function createCardInDialog(page: Page, title: string) {
-  await page.getByRole('button', { name: 'New card' }).click();
-  const dialog = page.getByRole('dialog', { name: 'New card' });
+  await page.getByRole('button', { name: 'New card', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'New card', exact: true });
   await dialog.getByLabel('Title').fill(title);
-  await dialog.getByRole('button', { name: 'Create' }).click();
+  await dialog.getByRole('button', { name: 'Create', exact: true }).click();
   await expect(dialog).toBeHidden();
 }
 

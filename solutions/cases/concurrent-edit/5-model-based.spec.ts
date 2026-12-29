@@ -18,7 +18,7 @@ test('random interleavings of two editors match a model of If-Match', async ({ p
       await sandbox.reset();
       await page.reload();
       const title = page.getByLabel('Title');
-      const conflictBox = page.getByRole('alert', { name: 'Conflict' });
+      const conflictBox = page.getByRole('alert', { name: 'Conflict', exact: true });
       const start = await sandbox.card(1);
       const server = { title: start.title, version: start.version };
       let base = server.version;
@@ -38,7 +38,7 @@ test('random interleavings of two editors match a model of If-Match', async ({ p
           server.version++;
         } else if (s === 'bobSaves') {
           if (conflict) continue;
-          await page.getByRole('button', { name: 'Save' }).click();
+          await page.getByRole('button', { name: 'Save', exact: true }).click();
           if (base === server.version) {
             server.title = draft;
             server.version++;
@@ -49,7 +49,7 @@ test('random interleavings of two editors match a model of If-Match', async ({ p
           }
         } else if (s === 'keepMine') {
           if (!conflict) continue;
-          await conflictBox.getByRole('button', { name: 'Keep mine' }).click();
+          await conflictBox.getByRole('button', { name: 'Keep mine', exact: true }).click();
           if (conflict.version === server.version) {
             server.title = draft;
             server.version++;
@@ -61,7 +61,7 @@ test('random interleavings of two editors match a model of If-Match', async ({ p
           }
         } else {
           if (!conflict) continue;
-          await conflictBox.getByRole('button', { name: 'Use theirs' }).click();
+          await conflictBox.getByRole('button', { name: 'Use theirs', exact: true }).click();
           draft = conflict.title;
           base = conflict.version;
           conflict = null;

@@ -18,8 +18,8 @@ for (const theme of ['light', 'dark'] as const) {
     test('the landing page has no axe violations', async ({ page }) => {
       await page.goto('/');
       expect(await scan(page)).toEqual([]);
-      await page.getByRole('button', { name: 'All cases' }).click();
-      await page.getByRole('list', { name: 'Topics' }).getByRole('button').first().click();
+      await page.getByRole('button', { name: 'All cases', exact: true }).click();
+      await page.getByRole('list', { name: 'Topics', exact: true }).getByRole('button').first().click();
       expect(await scan(page)).toEqual([]);
     });
 
@@ -33,7 +33,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/');
       await page.getByRole('button', { name: 'Try case 1', exact: true }).click();
       await page.getByLabel('Your name').fill('axe');
-      await page.getByRole('button', { name: 'Join' }).click();
+      await page.getByRole('button', { name: 'Join', exact: true }).click();
       await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
       expect(await scan(page, 'nav.sandbox-nav')).toEqual([]);
     });

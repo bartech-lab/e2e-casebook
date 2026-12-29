@@ -6,7 +6,7 @@ test('no toast and no editing while the save is in flight, then the toast', asyn
   await sandbox.fault({ http: [{ method: 'PUT', path: 'settings', delayMs: 1_000 }] });
   await join(page, sandbox, 'alice', 'settings');
   await saveDisplayName(page, 'Alice');
-  await expect(page.getByRole('button', { name: 'Save settings' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Save settings', exact: true })).toBeDisabled();
   expect(await toast(page).count()).toBe(0);
   await expect(page.getByRole('textbox', { name: 'Display name', exact: true })).not.toBeEditable();
   await expect(page.getByRole('combobox', { name: 'Theme', exact: true })).toBeDisabled();

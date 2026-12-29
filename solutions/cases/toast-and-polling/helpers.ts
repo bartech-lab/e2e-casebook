@@ -2,7 +2,7 @@ import type { APIRequestContext, Page } from '@playwright/test';
 
 export async function saveDisplayName(page: Page, name: string) {
   await page.getByLabel('Display name').fill(name);
-  await page.getByRole('button', { name: 'Save settings' }).click();
+  await page.getByRole('button', { name: 'Save settings', exact: true }).click();
 }
 
 export async function savedDisplayName(request: APIRequestContext, sandbox: string) {

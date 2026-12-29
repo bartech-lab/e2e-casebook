@@ -8,7 +8,7 @@ for (const { path: name } of PAGES) {
     const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
     await page.goto(`/s/${id}/${name}`);
     await page.getByLabel('Your name').fill('smoke');
-    await page.getByRole('button', { name: 'Join' }).click();
+    await page.getByRole('button', { name: 'Join', exact: true }).click();
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
     expect(errors).toEqual([]);
   });

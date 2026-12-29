@@ -22,10 +22,10 @@ test('the client shows a mocked 412 and retries with the version from it', async
 
   await join(page, sandbox, 'bob', 'cards/1');
   await page.getByLabel('Title').fill('Bob title');
-  await page.getByRole('button', { name: 'Save' }).click();
-  const conflict = page.getByRole('alert', { name: 'Conflict' });
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const conflict = page.getByRole('alert', { name: 'Conflict', exact: true });
   await expect(conflict).toContainText('mallory changed this card');
-  await conflict.getByRole('button', { name: 'Keep mine' }).click();
+  await conflict.getByRole('button', { name: 'Keep mine', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Saved.');
   expect(ifMatch).toEqual(['"1"', '"7"']);
 });

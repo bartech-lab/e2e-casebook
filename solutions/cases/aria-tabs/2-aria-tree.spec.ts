@@ -12,7 +12,7 @@ test('the accessibility tree names the selected tab and its panel, and only it i
       - tab "Reviews" [selected]
       - tab "Shipping"
   `);
-  await expect(page.getByRole('tabpanel', { name: 'Reviews' })).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: 'Reviews', exact: true })).toBeVisible();
   await expect(page.getByRole('tabpanel')).toHaveCount(1);
   await expect(tab(page, 'Reviews')).toHaveAttribute('aria-controls', (await panel(page).getAttribute('id'))!);
 

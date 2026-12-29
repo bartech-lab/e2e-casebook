@@ -27,7 +27,7 @@ for (const n of [1, 2, 3]) {
     await tab.goto(`/s/${sandboxId}/account`);
     // storageState keeps cookies and localStorage, not sessionStorage, so the name prompt returns.
     await tab.getByLabel('Your name').fill('bob');
-    await tab.getByRole('button', { name: 'Join' }).click();
+    await tab.getByRole('button', { name: 'Join', exact: true }).click();
     await expect(tab.getByTestId('signed-in-as')).toHaveText('Signed in as bob@example.com');
     await context.close();
   });

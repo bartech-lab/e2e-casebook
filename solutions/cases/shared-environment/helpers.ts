@@ -9,6 +9,6 @@ export async function openBoard(page: Page, sandbox: Sandbox) {
 
 export async function createCard(page: Page, title: string) {
   await page.getByLabel('New card title').fill(title);
-  await page.getByRole('button', { name: 'Add card' }).click();
+  await page.getByRole('button', { name: 'Add card', exact: true }).click();
   await expect(page.getByLabel('New card title')).toHaveValue('');
 }

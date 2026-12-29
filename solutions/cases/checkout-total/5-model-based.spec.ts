@@ -52,19 +52,19 @@ test('random cart sessions match a model of the pricing promises', async ({ page
       let orders = 0;
       for (const s of steps) {
         if (s.kind === 'add') {
-          await page.getByRole('button', { name: `Add ${s.product}` }).click();
+          await page.getByRole('button', { name: `Add ${s.product}`, exact: true }).click();
           cart.set(s.product, (cart.get(s.product) ?? 0) + 1);
         } else if (s.kind === 'more' || s.kind === 'less') {
           const qty = cart.get(s.product);
           if (!qty) continue;
-          await page.getByRole('button', { name: `${s.kind === 'more' ? 'One more' : 'One less'} ${s.product}` }).click();
+          await page.getByRole('button', { name: `${s.kind === 'more' ? 'One more' : 'One less'} ${s.product}`, exact: true }).click();
           if (s.kind === 'more') cart.set(s.product, qty + 1);
           else if (qty === 1) cart.delete(s.product);
           else cart.set(s.product, qty - 1);
         } else if (s.kind === 'code') {
           if (code) continue;
           await page.getByLabel('Discount code').fill(s.text);
-          await page.getByRole('button', { name: 'Apply' }).click();
+          await page.getByRole('button', { name: 'Apply', exact: true }).click();
           if (s.text.trim().toUpperCase() === 'SAVE10') {
             code = true;
             await expect(page.getByText('Code SAVE10 applied.')).toBeVisible();
@@ -73,13 +73,13 @@ test('random cart sessions match a model of the pricing promises', async ({ page
           }
         } else if (s.kind === 'removeCode') {
           if (!code) continue;
-          await page.getByRole('button', { name: 'Remove code' }).click();
+          await page.getByRole('button', { name: 'Remove code', exact: true }).click();
           code = false;
           await expect(page.getByLabel('Discount code')).toBeVisible();
         } else {
           if (!cart.size) continue;
           const charged = quote(cart, code).total;
-          await page.getByRole('button', { name: 'Place order' }).click();
+          await page.getByRole('button', { name: 'Place order', exact: true }).click();
           orders++;
           await expect(page.getByRole('status')).toHaveText(`Order #${orders} placed. Charged ${pln(charged)}.`);
           cart.clear();

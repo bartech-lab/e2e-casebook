@@ -4,7 +4,7 @@ import { join } from '../common.ts';
 test('request the link in the page, read it from the mail API', async ({ page, request, sandbox }) => {
   await join(page, sandbox, 'bob', 'account');
   await page.getByLabel('Email').fill('bob@example.com');
-  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await page.getByRole('button', { name: 'Email me a sign-in link', exact: true }).click();
   await expect(page.getByRole('status')).toBeVisible();
 
   const mail = await request.get(`/api/s/${sandbox.id}/mail`);
