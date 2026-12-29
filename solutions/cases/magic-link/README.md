@@ -17,7 +17,7 @@ session.
 | 1 | [`1-ui-inbox`](1-ui-inbox.spec.ts) | The whole journey in the page: request, open the Mail page, click the link, sign out, reuse the link. |
 | 2 | [`2-mail-api`](2-mail-api.spec.ts) | Requests in the page, reads the link from the mail API, opens it. |
 | 3 | [`3-login-hook`](3-login-hook.spec.ts) | `POST /__test__/s/:id/login` returns a session cookie; no mail at all. |
-| 4 | [`4-storage-state`](4-storage-state.spec.ts) | Signs in once through the API in `beforeAll`, saves `storageState`, and reuses it in three tests. |
+| 4 | [`4-storage-state`](4-storage-state.spec.ts) | Signs in once through the API in a worker fixture, saves `storageState`, and reuses it in three tests. |
 
 ## Evidence
 
