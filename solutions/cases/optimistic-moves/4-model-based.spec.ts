@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect, test, type Card } from '../fixtures.ts';
 import { column, join, moveCard } from '../common.ts';
 
@@ -21,7 +21,7 @@ test('random batches of overlapping moves match a model of the server', async ({
   test.setTimeout(300_000);
   await join(page, sandbox, 'alice', 'board');
   await fc.assert(
-    fc.asyncProperty(batches, async (plan) => {
+    fc.property(batches, async (plan) => {
       await sandbox.reset();
       await page.reload();
       const res = await page.request.get(`/api/s/${sandbox.id}/cards`);

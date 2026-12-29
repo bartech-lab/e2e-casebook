@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect, test } from '../fixtures.ts';
 import { join } from '../common.ts';
 
@@ -13,7 +13,7 @@ test('random interleavings of two editors match a model of If-Match', async ({ p
   await join(page, sandbox, 'bob', 'cards/1');
   let run = 0;
   await fc.assert(
-    fc.asyncProperty(steps, async (plan) => {
+    fc.property(steps, async (plan) => {
       run++;
       await sandbox.reset();
       await page.reload();

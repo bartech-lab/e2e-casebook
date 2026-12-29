@@ -14,7 +14,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "fast-check": "^4.11.1",
+    "fast-check": "^5.0.1",
     "typescript": "^7.1.2"
   },
   "description": "Playwright approaches to 12 e2e-casebook cases, scored against planted bugs"

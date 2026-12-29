@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { expect, test } from '../fixtures.ts';
 import { join, failsAsShipped } from '../common.ts';
 import { summary } from './helpers.ts';
@@ -44,7 +44,7 @@ test('random cart sessions match a model of the pricing promises', async ({ page
   failsAsShipped('The shipped app charges VAT before the discount; the scorer fixes it first.');
   await join(page, sandbox, 'alice', 'shop');
   await fc.assert(
-    fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 10 }), async (steps) => {
+    fc.property(fc.array(step, { minLength: 1, maxLength: 10 }), async (steps) => {
       await sandbox.reset();
       await page.reload();
       const cart = new Map<Product, number>();
