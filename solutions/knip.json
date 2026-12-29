@@ -1,0 +1,5 @@
+{
+  "entry": ["cases/**/*.spec.ts", "cases/*/bugs.ts", "scripts/*.ts", "benchmark/*.ts", "benchmark/given/**/*.ts"],
+  "project": ["cases/**/*.ts", "scripts/**/*.ts"],
+  "ignoreExportsUsedInFile": true
+}

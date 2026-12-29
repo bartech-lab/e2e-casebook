@@ -15,5 +15,5 @@
     "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["server", "web", "vite.config.ts"]
+  "include": ["server", "web", "e2e", "vite.config.ts", "oxlint.config.ts"]
 }

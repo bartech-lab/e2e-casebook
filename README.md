@@ -284,6 +284,7 @@ npm ci
 npm run dev:server   # API on :3000 with test hooks
 npm run dev:web      # Vite on :5173, proxies /api and /__test__
 npm run typecheck
+npm run lint         # rules for the tests and scripts; needs npm ci in solutions/ too
 npm run test:unit
 npm run build && npm run test:smoke   # opens every page in Chromium; axe scan of the shell
 ```

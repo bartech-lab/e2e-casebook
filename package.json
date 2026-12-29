@@ -13,6 +13,7 @@
     "build": "vite build",
     "start": "node server/main.ts",
     "typecheck": "tsc --noEmit -p .",
+    "lint": "oxlint && knip && knip --directory solutions",
     "case-index": "node scripts/case-index.ts",
     "test:unit": "node --test \"server/**/*.test.ts\" \"web/**/*.test.ts\"",
     "test:smoke": "playwright test -c e2e"
@@ -35,6 +36,10 @@
     "@types/react-dom": "^19.3.0",
     "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.4.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "knip": "6.57.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   }
