@@ -1,5 +1,6 @@
 import { test } from '../fixtures.ts';
 import { expect } from '@playwright/test';
+import { pauseSoon } from '../common.ts';
 import { box, LAMP, openSearch, results, status } from './helpers.ts';
 
 test('one request after 300 ms of quiet, and results keep their own label meanwhile', async ({ page, sandbox }) => {
@@ -10,6 +11,7 @@ test('one request after 300 ms of quiet, and results keep their own label meanwh
   });
   await page.clock.install();
   await openSearch(page, sandbox);
+  await pauseSoon(page);
 
   await box(page).pressSequentially('lamp');
   await page.clock.runFor(299);

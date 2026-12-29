@@ -1,5 +1,5 @@
 import { expect, test } from '../fixtures.ts';
-import { join } from '../common.ts';
+import { join, pauseSoon } from '../common.ts';
 
 const job = (status: string, progress: number) => ({ id: 1, status, progress, error: status === 'failed' ? 'boom' : null, retryOf: null });
 
@@ -24,6 +24,7 @@ test('the page keeps polling while running and offers only the actions that fit'
   await expect(item.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await expect(item.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
   const settled = gets;
+  await pauseSoon(page);
   await page.clock.runFor(10_000);
   await page.evaluate((url) => fetch(url), `/api/s/${sandbox.id}/exports`);
   expect(gets, 'polling must stop once nothing is running: the only request after that is the one of this test').toBe(settled + 1);
