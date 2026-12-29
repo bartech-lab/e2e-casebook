@@ -19,7 +19,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto('/');
       expect(await scan(page)).toEqual([]);
       await page.getByRole('button', { name: 'All cases', exact: true }).click();
-      await page.getByRole('list', { name: 'Topics', exact: true }).getByRole('button').first().click();
+      await page.getByRole('list', { name: 'Topics', exact: true }).getByRole('button', { name: /^Realtime and multi-user/ }).click();
       expect(await scan(page)).toEqual([]);
     });
 

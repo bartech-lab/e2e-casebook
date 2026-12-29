@@ -30,6 +30,7 @@ test('the shell works when the browser blocks storage', async ({ page, request }
 // getByLabel('To') on a case page.
 test('shell controls are not found by getByLabel', async ({ page, request }) => {
   await page.goto('/');
+  // oxlint-disable-next-line playwright/no-raw-locators -- this header stands inside main, so it has no role to find it by
   await expect(page.locator('header').getByLabel(/./)).toHaveCount(0);
   const { id } = (await (await request.post('/api/sandboxes')).json()) as { id: string };
   await page.goto(`/s/${id}/notes`);
@@ -53,7 +54,7 @@ test('the first Tab reaches a skip link that leads past the navigation', async (
   await expect(main).toBeFocused();
   expect(page.url()).toBe(url);
   await page.keyboard.press('Tab');
-  await expect(main.locator(':focus')).toHaveCount(1);
+  await expect(main.getByRole('button', { name: 'Star', exact: true })).toBeFocused();
   await main.getByRole('heading', { level: 1 }).click();
   await expect(main).not.toBeFocused();
 });
@@ -88,7 +89,7 @@ test('Jump to a case finds a case by number and topic, and goes there', async ({
   await expect(finder.getByRole('link').first()).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(finder).toBeHidden();
-  expect(await nav.getByRole('link').count()).toBe(linksBefore);
+  await expect(nav.getByRole('link')).toHaveCount(linksBefore);
 });
 
 test("a card's page marks Board as the current page and shows the board's cases", async ({ page, request }) => {
