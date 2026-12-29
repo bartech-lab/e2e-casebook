@@ -112,7 +112,7 @@ async function openLive(_t: T, base: string, sb: string, id: number, headers?: R
   if (res.body) {
     const reader = res.body.getReader();
     const dec = new TextDecoder();
-    (async () => {
+    void (async () => {
       try {
         for (;;) {
           const { done, value } = await reader.read();

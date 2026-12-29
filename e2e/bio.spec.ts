@@ -15,10 +15,9 @@ test('the bio cannot be edited until the saved bio has loaded, so nothing typed 
   await expect(bio).toBeVisible();
   await expect(bio).not.toBeEditable();
 
-  await Promise.all([
-    page.waitForResponse((r) => r.request().method() === 'GET' && r.url().endsWith(`/api/s/${id}/bio`)),
-    bio.fill('Hello world'),
-    release(),
-  ]);
+  const loaded = page.waitForResponse((r) => r.request().method() === 'GET' && r.url().endsWith(`/api/s/${id}/bio`));
+  const typed = bio.fill('Hello world');
+  release();
+  await Promise.all([loaded, typed]);
   await expect(bio).toHaveText('Hello world');
 });

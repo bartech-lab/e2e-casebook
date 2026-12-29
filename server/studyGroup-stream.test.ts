@@ -74,7 +74,7 @@ async function open(base: string, sb: string, name: string): Promise<Live> {
   if (res.body) {
     const reader = res.body.getReader();
     const dec = new TextDecoder();
-    (async () => {
+    void (async () => {
       try {
         for (;;) {
           const { done, value } = await reader.read();

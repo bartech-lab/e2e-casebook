@@ -64,7 +64,9 @@ test('a late answer about the first move does not undo the second', async ({ pag
   await moveCard(page, 'Write the release notes', 'Doing');
   await firstAnswer;
   await Promise.all([cardRead(), moveCard(page, 'Write the release notes', 'Done')]);
-  await Promise.all([cardRead(), release()]);
+  const lateAnswer = cardRead();
+  release();
+  await lateAnswer;
 
   // One more move gives the page time to act on the late answer.
   await Promise.all([

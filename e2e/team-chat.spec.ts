@@ -27,7 +27,9 @@ test('a poll that answers after my send does not show my message twice', async (
   const mine = log.getByRole('listitem').filter({ hasText: 'You: On my way' });
   await expect(mine).toHaveCount(1);
 
-  await Promise.all([page.waitForResponse((r) => r.url().includes('/team-chat?after=')), release()]);
+  const polled = page.waitForResponse((r) => r.url().includes('/team-chat?after='));
+  release();
+  await polled;
   await expect(log.getByRole('listitem')).toHaveCount(25);
   await expect(mine).toHaveCount(1);
 });
