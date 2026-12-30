@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "yarn@6.0.0-rc.25",
+  "engines": {
+    "npm": "none, run: yarn install"
+  },
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc --noEmit -p .",

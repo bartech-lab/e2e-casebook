@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildIndex, indexFile, render } from '../../scripts/case-index.ts';
 
-test('case-index.json is up to date (run npm run case-index)', () => {
+test('case-index.json is up to date (run yarn case-index)', () => {
   assert.equal(readFileSync(indexFile, 'utf8'), render(buildIndex()));
 });
 

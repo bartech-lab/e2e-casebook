@@ -263,8 +263,8 @@ The dev container has Node and Playwright's browsers ready. In its terminal, sta
 against it, for example one solved case:
 
 ```sh
-npm run build && TEST_HOOKS=1 npm start &
-cd solutions && npx playwright test cases/search-race   # BASE_URL defaults to http://localhost:3000
+yarn build && TEST_HOOKS=1 yarn start &
+cd solutions && yarn playwright test cases/search-race   # BASE_URL defaults to http://localhost:3000
 ```
 
 ## Test hooks and API
@@ -279,14 +279,24 @@ is React 19 with Vite and TanStack Query.
 
 ## Develop
 
+The packages come from [Yarn 6](https://v6.yarnpkg.com/getting-started.html); `npm install` refuses. Install Yarn once, then
+open a new terminal:
+
 ```sh
-npm ci
-npm run dev:server   # API on :3000 with test hooks
-npm run dev:web      # Vite on :5173, proxies /api and /__test__
-npm run typecheck
-npm run lint         # rules for the app, the tests and the scripts; needs npm ci in solutions/ too
-npm run test:unit
-npm run build && npm run test:smoke   # opens every page in Chromium; axe scan of the shell
+curl -sS https://repo.yarnpkg.com/install | bash                     # Linux, and macOS on Apple silicon
+powershell -c "irm https://repo.yarnpkg.com/install.ps1 | iex"       # Windows
+```
+
+There is no Yarn 6 for a Mac with an Intel processor: use Docker or Codespaces there.
+
+```sh
+yarn install
+yarn dev:server   # API on :3000 with test hooks
+yarn dev:web      # Vite on :5173, proxies /api and /__test__
+yarn typecheck
+yarn lint         # rules for the app, the tests and the scripts; needs yarn install in solutions/ too
+yarn test:unit
+yarn build && yarn test:smoke   # opens every page in Chromium; axe scan of the shell
 ```
 
 ## License

@@ -46,9 +46,9 @@ docker compose up --build --wait
 Then, in `solutions/`:
 
 ```sh
-npm ci
-npx playwright install chromium
-npx playwright test            # BASE_URL defaults to http://localhost:3000
+yarn install                   # no Yarn 6 yet? See "Develop" in ../README.md
+yarn playwright install chromium
+yarn playwright test           # BASE_URL defaults to http://localhost:3000
 ```
 
 Specs tagged `@naive` show a broken approach on purpose and are skipped; run them with `NAIVE=1`.
@@ -60,10 +60,10 @@ Specs that call `failsAsShipped()` check something the shipped app breaks on pur
 Each case with a `bugs.ts` lists its planted bugs as exact text edits to the app:
 
 ```sh
-npm run score                      # every case with a bugs.ts, 10 runs per row
-npm run score -- search-race --runs 3
-npm run score:check                # only check that every anchor still matches; runs nothing
-npm run score -- --json scores/cases.json && npm run render-cards   # refresh every card's matrix
+yarn score                      # every case with a bugs.ts, 10 runs per row
+yarn score search-race --runs 3
+yarn score:check                # only check that every anchor still matches; runs nothing
+yarn score --json scores/cases.json && yarn render-cards   # refresh every card's matrix
 ```
 
 - Bugs are planted in a disposable clone (`~/.cache/e2e-casebook-score`, or `SCORE_COPY_DIR`) at

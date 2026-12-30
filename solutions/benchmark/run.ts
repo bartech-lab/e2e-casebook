@@ -339,7 +339,7 @@ for (const agent of values.agent as Agent[]) {
             '-v', `${source}:/work/app:ro`,
             '-v', `${tests}:/work/tests-project/tests`,
             ...env.flatMap((name) => ['-e', name]),
-            'epg-agent', 'bash', '-lc', `${cmd}; s=$?; tar -C /work/tests-project --exclude=./node_modules --exclude=./tests --exclude=./test-results -cf /work/tests-project/tests/.extra.tar .; exit $s`,
+            'epg-agent', 'bash', '-lc', `${cmd}; s=$?; tar -C /work/tests-project --exclude=./node_modules --exclude=./.yarn --exclude=./tests --exclude=./test-results -cf /work/tests-project/tests/.extra.tar .; exit $s`,
           ],
           { allowFail: true },
         );

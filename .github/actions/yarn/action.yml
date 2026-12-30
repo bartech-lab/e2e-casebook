@@ -1,0 +1,23 @@
+name: Yarn
+description: Put the version of Yarn that package.json names on the PATH
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        version=$(node -p "require('./package.json').packageManager.replace('yarn@', '')")
+        # A new version of Yarn needs its own checksums here.
+        case $RUNNER_OS in
+          Linux) target=x86_64-unknown-linux-musl file=yarn checksum=b2e3144884f33e20c25a7ecb8eabebe584ec3f7fed76166e9cc6753053524819 ;;
+          Windows) target=x86_64-pc-windows-msvc file=yarn.exe checksum=41fb10481879169cb4e17dfd80a3fc0921c89ba381e7b755a25423afbb5504dc ;;
+          *) echo "no Yarn for $RUNNER_OS in .github/actions/yarn/action.yml"; exit 1 ;;
+        esac
+        mkdir "$RUNNER_TEMP/yarn"
+        cd "$RUNNER_TEMP/yarn"
+        curl -fsSLo yarn.zip "https://github.com/yarnpkg/zpm/releases/download/v$version/yarn-$target.zip"
+        echo "$checksum  yarn.zip" | sha256sum --check
+        # Yarn is the first file of the archive. gunzip unpacks only that one, and says so with exit code 2.
+        gunzip < yarn.zip > "$file" || [ $? = 2 ]
+        chmod +x "$file"
+        [ "$("./$file" --version)" = "$version" ]
+        echo "$RUNNER_TEMP/yarn" >> "$GITHUB_PATH"

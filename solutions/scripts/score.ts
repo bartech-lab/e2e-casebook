@@ -1,5 +1,4 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { createServer } from 'node:net';
@@ -52,12 +51,8 @@ function prepareCopy(): string {
   sh('git', ['fetch', '-q', live, '+refs/heads/*:refs/remotes/live/*'], copy);
   sh('git', ['checkout', '-q', '--detach', sha], copy);
   if (!values.check) {
-    const lock = createHash('sha256').update(readFileSync(join(copy, 'package-lock.json'))).digest('hex');
-    const marker = join(copy, 'node_modules', '.score-lock-sha256');
-    if (!existsSync(marker) || readFileSync(marker, 'utf8') !== lock) {
-      sh('npm', ['ci', '--silent'], copy);
-      writeFileSync(marker, lock);
-    }
+    if (!existsSync(join(copy, 'yarn.lock'))) fail(`app ${sha.slice(0, 7)} is from before the move to Yarn 6; score a newer commit`);
+    sh('yarn', ['install', '--immutable'], copy);
   }
   return copy;
 }
@@ -142,7 +137,7 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
     server?.kill('SIGKILL');
     restore();
-    if (dirty) sh('npm', ['run', '-s', 'build'], appDir);
+    if (dirty) sh('yarn', ['build'], appDir);
     process.exit(130);
   });
 }
@@ -161,7 +156,7 @@ async function startServer() {
 
 async function serve(build: boolean) {
   await stopServer();
-  if (build) sh('npm', ['run', '-s', 'build'], appDir);
+  if (build) sh('yarn', ['build'], appDir);
   await startServer();
 }
 
@@ -172,7 +167,7 @@ function playwright(c: string): ReturnType<typeof failedApproaches> {
     out =
       values.runner === 'cypress'
         ? sh('node', ['scripts/cypress-run.ts', values.tests ?? `cypress/cases/${c}/*.cy.ts`], root)
-        : sh('npx', ['playwright', 'test', ...config, values.tests ?? `cases/${c}`, '--retries=0', `--workers=${values.workers}`, '--reporter=json'], root);
+        : sh('yarn', ['playwright', 'test', ...config, values.tests ?? `cases/${c}`, '--retries=0', `--workers=${values.workers}`, '--reporter=json'], root);
   } catch (error) {
     out = String((error as { stdout?: string }).stdout ?? '');
   }
@@ -278,7 +273,7 @@ try {
   for (const h of hogs) h.kill();
   await stopServer();
   restore();
-  if (dirty) sh('npm', ['run', '-s', 'build'], appDir);
+  if (dirty) sh('yarn', ['build'], appDir);
 }
 if (sh('git', ['status', '--porcelain', '--untracked-files=no'], appDir).trim()) fail(`${appDir} was not restored cleanly`);
 if (sh('git', ['rev-parse', '--short', 'HEAD'], appDir).trim() !== startSha) fail(`${appDir} moved from ${startSha} during scoring (git-auto-pull?); the results mix two builds`);

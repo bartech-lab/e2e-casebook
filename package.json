@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "packageManager": "yarn@6.0.0-rc.25",
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "npm": "none, run: yarn install"
   },
   "scripts": {
     "dev:server": "TEST_HOOKS=1 node --watch server/main.ts",

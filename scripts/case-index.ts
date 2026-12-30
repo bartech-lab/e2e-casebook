@@ -1,5 +1,5 @@
 // Builds web/src/case-index.json from README.md, cases/themes.json, the page registry and solutions/.
-// Run `npm run case-index` after adding or renaming a case; a unit test fails while the file is stale.
+// Run `yarn case-index` after adding or renaming a case; a unit test fails while the file is stale.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAGES } from '../web/src/sandbox/pages.ts';

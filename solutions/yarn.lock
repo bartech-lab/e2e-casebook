@@ -1,0 +1,504 @@
+{
+  "__metadata": {
+    "version": 13
+  },
+  "entries": {
+    "@playwright/test@npm:^1.66.1": {
+      "checksum": "bc912e9de5f9ddc0dfc4f0731d75e1448f29604de20bdf4cf4c7af7f76703679c926860e05cecc7c8fa00efcaa21cc311850ba773efb3190b8dad48aa4a18611",
+      "resolution": {
+        "resolution": "@playwright/test@npm:1.66.1",
+        "version": "1.66.1",
+        "dependencies": {
+          "playwright": "1.66.1"
+        },
+        "bin": {
+          "playwright": "cli.js"
+        }
+      }
+    },
+    "@types/node@npm:^26.6.12": {
+      "checksum": "13e8a00ac20fe4eb4a185364394db02077115b3bde63707c006dc11fe7347c6cc781c3f5a6c38087e3e588f772872f22ac4ac5ff34f8d9f10f038870fc1bfedb",
+      "resolution": {
+        "resolution": "@types/node@npm:26.6.12",
+        "version": "26.6.12",
+        "dependencies": {
+          "undici-types": "~8.9.0"
+        }
+      }
+    },
+    "@typescript/typescript-aix-ppc64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-aix-ppc64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "ppc64"
+          ],
+          "os": [
+            "aix"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-android-arm64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-android-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "android"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-darwin-arm64@npm:7.1.2": {
+      "checksum": "018c149fe8ee825c1fbe331ff14b7510fbf9f81f0dafa6d309d01254e5e3f4be63936374a66ad9c05846a492f12d2c151241e37e1cc68aa8dbcd5d68c0f9e772",
+      "resolution": {
+        "resolution": "@typescript/typescript-darwin-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "darwin"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-darwin-x64@npm:7.1.2": {
+      "checksum": "4ac10b14349d57253c4071b65722b1f9a2f8f9e016ee1f70b67ea80d803c8174b9f01c7bdc53009cd2b9b2327ac39d53a007d20cdaae30a30db3b92ddf389153",
+      "resolution": {
+        "resolution": "@typescript/typescript-darwin-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "darwin"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-freebsd-arm64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-freebsd-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "freebsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-freebsd-x64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-freebsd-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "freebsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-arm@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-arm@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-arm64@npm:7.1.2": {
+      "checksum": "ee428f0fe1e8737453d7f5d54f36c96738d3a5ffda0f1a4c9306b3e0f20aa3be4610c48154c04a28a24409255f6abd5ec7dc37d2bc038bade13067932725f8ac",
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-loong64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-loong64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "loong64"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-mips64el@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-mips64el@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "mips64el"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-ppc64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-ppc64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "ppc64"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-riscv64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-riscv64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "riscv64"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-s390x@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-s390x@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "s390x"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-linux-x64@npm:7.1.2": {
+      "checksum": "1da0aeb76c634619b939e413296afa935e62727b526b0c7da1207fe56271304e0e351321a3e81da2b2af0464dec0190cddaba814ed86cb41e39f5cb3c47e67ba",
+      "resolution": {
+        "resolution": "@typescript/typescript-linux-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "linux"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-netbsd-arm64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-netbsd-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "netbsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-netbsd-x64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-netbsd-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "netbsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-openbsd-arm64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-openbsd-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "openbsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-openbsd-x64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-openbsd-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "openbsd"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-sunos-x64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-sunos-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "sunos"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-win32-arm64@npm:7.1.2": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "@typescript/typescript-win32-arm64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "arm64"
+          ],
+          "os": [
+            "win32"
+          ]
+        }
+      }
+    },
+    "@typescript/typescript-win32-x64@npm:7.1.2": {
+      "checksum": "efd7f8db9abefa9616af59ee0c7d0ff27fbd272e9791ad399b90ccf9c3e43373f8b569c8555ccd4ce3ecc33e636a3620799e8c54ed54012928b79c2ce6a88b91",
+      "resolution": {
+        "resolution": "@typescript/typescript-win32-x64@npm:7.1.2",
+        "version": "7.1.2",
+        "requirements": {
+          "cpu": [
+            "x64"
+          ],
+          "os": [
+            "win32"
+          ]
+        }
+      }
+    },
+    "fast-check@npm:^5.0.1": {
+      "checksum": "0eaec83c66b472d4ca86f50c91154424ae20c6608d1a94b0e9ce4f4c7f121e8007119efc34f103f5ec03d54ac51b6e05bddaf7aa91fb87eb5beed5aab43b9f55",
+      "resolution": {
+        "resolution": "fast-check@npm:5.0.1",
+        "version": "5.0.1",
+        "dependencies": {
+          "pure-rand": "^8.0.0"
+        }
+      }
+    },
+    "playwright@npm:1.66.1": {
+      "checksum": "18f1b264744a2ace1255096c9c7a27047dd149bbe084b8ee5d34447d36d7f6295da10e801d9401caa898534072b96df0bffac3be59cfffb680c08963144fc59c",
+      "resolution": {
+        "resolution": "playwright@npm:1.66.1",
+        "version": "1.66.1",
+        "dependencies": {
+          "playwright-core": "1.66.1"
+        },
+        "bin": {
+          "playwright": "cli.js"
+        }
+      }
+    },
+    "playwright-core@npm:1.66.1": {
+      "checksum": "d5965a5ed0195273eedfdb311e83348e697b7d305b2780ef703ba0baca6db323a7d475c135258e1d91fc4551f1bb431125ca65621347b33e1c6252492b5d972c",
+      "resolution": {
+        "resolution": "playwright-core@npm:1.66.1",
+        "version": "1.66.1",
+        "bin": {
+          "playwright-core": "cli.js"
+        }
+      }
+    },
+    "pure-rand@npm:^8.0.0": {
+      "checksum": "0f15bd217c853a36d2d399f70c4cfe77d6bfe0b00b4258f2074bdf24ad6be208cb06ce89e4469f744049a6e51acf17d7d908c8b038dfa0017b56680fbc4d17b8",
+      "resolution": {
+        "resolution": "pure-rand@npm:8.4.2",
+        "version": "8.4.2"
+      }
+    },
+    "typescript@npm:^7.1.2": {
+      "checksum": "b5fb9d46e5030d72568a92f49ea700843eafa602d783bd3626da4d7aa53564ae9d442bf87a58201141e228eb3820ac9186e8757f6a78ab2afc6da7ac1958b4b4",
+      "resolution": {
+        "resolution": "typescript@npm:7.1.2",
+        "version": "7.1.2",
+        "dependencies": {
+          "@typescript/typescript-aix-ppc64": "7.1.2",
+          "@typescript/typescript-android-arm64": "7.1.2",
+          "@typescript/typescript-darwin-arm64": "7.1.2",
+          "@typescript/typescript-darwin-x64": "7.1.2",
+          "@typescript/typescript-freebsd-arm64": "7.1.2",
+          "@typescript/typescript-freebsd-x64": "7.1.2",
+          "@typescript/typescript-linux-arm": "7.1.2",
+          "@typescript/typescript-linux-arm64": "7.1.2",
+          "@typescript/typescript-linux-loong64": "7.1.2",
+          "@typescript/typescript-linux-mips64el": "7.1.2",
+          "@typescript/typescript-linux-ppc64": "7.1.2",
+          "@typescript/typescript-linux-riscv64": "7.1.2",
+          "@typescript/typescript-linux-s390x": "7.1.2",
+          "@typescript/typescript-linux-x64": "7.1.2",
+          "@typescript/typescript-netbsd-arm64": "7.1.2",
+          "@typescript/typescript-netbsd-x64": "7.1.2",
+          "@typescript/typescript-openbsd-arm64": "7.1.2",
+          "@typescript/typescript-openbsd-x64": "7.1.2",
+          "@typescript/typescript-sunos-x64": "7.1.2",
+          "@typescript/typescript-win32-arm64": "7.1.2",
+          "@typescript/typescript-win32-x64": "7.1.2"
+        },
+        "optionalDependencies": [
+          "@typescript/typescript-aix-ppc64",
+          "@typescript/typescript-android-arm64",
+          "@typescript/typescript-darwin-arm64",
+          "@typescript/typescript-darwin-x64",
+          "@typescript/typescript-freebsd-arm64",
+          "@typescript/typescript-freebsd-x64",
+          "@typescript/typescript-linux-arm",
+          "@typescript/typescript-linux-arm64",
+          "@typescript/typescript-linux-loong64",
+          "@typescript/typescript-linux-mips64el",
+          "@typescript/typescript-linux-ppc64",
+          "@typescript/typescript-linux-riscv64",
+          "@typescript/typescript-linux-s390x",
+          "@typescript/typescript-linux-x64",
+          "@typescript/typescript-netbsd-arm64",
+          "@typescript/typescript-netbsd-x64",
+          "@typescript/typescript-openbsd-arm64",
+          "@typescript/typescript-openbsd-x64",
+          "@typescript/typescript-sunos-x64",
+          "@typescript/typescript-win32-arm64",
+          "@typescript/typescript-win32-x64"
+        ],
+        "bin": {
+          "tsc": "bin/tsc"
+        }
+      }
+    },
+    "typescript@patch:typescript%40npm%3A%5E7.1.2#<builtin>": {
+      "checksum": null,
+      "resolution": {
+        "resolution": "typescript@patch:typescript%40npm%3A7.1.2#<builtin>&checksum=794343709b38fa2bda6fba140153ca2f2a3a19c87e96198fc70af6ad8b94ae00f2ad0a67d10282e87b9b1322a8322f9137f2d0877b8245a2af96d92d21a23f61",
+        "version": "7.1.2",
+        "dependencies": {
+          "@typescript/typescript-aix-ppc64": "7.1.2",
+          "@typescript/typescript-android-arm64": "7.1.2",
+          "@typescript/typescript-darwin-arm64": "7.1.2",
+          "@typescript/typescript-darwin-x64": "7.1.2",
+          "@typescript/typescript-freebsd-arm64": "7.1.2",
+          "@typescript/typescript-freebsd-x64": "7.1.2",
+          "@typescript/typescript-linux-arm": "7.1.2",
+          "@typescript/typescript-linux-arm64": "7.1.2",
+          "@typescript/typescript-linux-loong64": "7.1.2",
+          "@typescript/typescript-linux-mips64el": "7.1.2",
+          "@typescript/typescript-linux-ppc64": "7.1.2",
+          "@typescript/typescript-linux-riscv64": "7.1.2",
+          "@typescript/typescript-linux-s390x": "7.1.2",
+          "@typescript/typescript-linux-x64": "7.1.2",
+          "@typescript/typescript-netbsd-arm64": "7.1.2",
+          "@typescript/typescript-netbsd-x64": "7.1.2",
+          "@typescript/typescript-openbsd-arm64": "7.1.2",
+          "@typescript/typescript-openbsd-x64": "7.1.2",
+          "@typescript/typescript-sunos-x64": "7.1.2",
+          "@typescript/typescript-win32-arm64": "7.1.2",
+          "@typescript/typescript-win32-x64": "7.1.2"
+        },
+        "optionalDependencies": [
+          "@typescript/typescript-aix-ppc64",
+          "@typescript/typescript-android-arm64",
+          "@typescript/typescript-darwin-arm64",
+          "@typescript/typescript-darwin-x64",
+          "@typescript/typescript-freebsd-arm64",
+          "@typescript/typescript-freebsd-x64",
+          "@typescript/typescript-linux-arm",
+          "@typescript/typescript-linux-arm64",
+          "@typescript/typescript-linux-loong64",
+          "@typescript/typescript-linux-mips64el",
+          "@typescript/typescript-linux-ppc64",
+          "@typescript/typescript-linux-riscv64",
+          "@typescript/typescript-linux-s390x",
+          "@typescript/typescript-linux-x64",
+          "@typescript/typescript-netbsd-arm64",
+          "@typescript/typescript-netbsd-x64",
+          "@typescript/typescript-openbsd-arm64",
+          "@typescript/typescript-openbsd-x64",
+          "@typescript/typescript-sunos-x64",
+          "@typescript/typescript-win32-arm64",
+          "@typescript/typescript-win32-x64"
+        ],
+        "bin": {
+          "tsc": "bin/tsc"
+        }
+      }
+    },
+    "undici-types@npm:~8.9.0": {
+      "checksum": "a6781a6850f5df310e2f08627b4b50de28d0bc18583d2f8d70eb00102a326ee391ef3a53f0cbf28f1f67cb9131345cec8de8439bfaebdbfc88d8af91b858c3b0",
+      "resolution": {
+        "resolution": "undici-types@npm:8.9.0",
+        "version": "8.9.0"
+      }
+    }
+  }
+}

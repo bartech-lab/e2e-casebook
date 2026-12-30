@@ -18,10 +18,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run test:unit
+          package-manager-cache: false
+      - uses: ./.github/actions/yarn
+      - run: yarn install --immutable
+      - run: yarn typecheck
+      - run: yarn test:unit
 
   lint:
     runs-on: ubuntu-latest
@@ -31,13 +32,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            solutions/package-lock.json
-      - run: npm ci
-      - run: npm ci --prefix solutions  # the rules that read types need the packages of both folders
-      - run: npm run lint
+          package-manager-cache: false
+      - uses: ./.github/actions/yarn
+      - run: yarn install --immutable
+      - run: yarn install --immutable  # the rules that read types need the packages of both folders
+        working-directory: solutions
+      - run: yarn lint
 
   smoke:
     runs-on: ubuntu-latest
@@ -47,11 +47,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:smoke
+          package-manager-cache: false
+      - uses: ./.github/actions/yarn
+      - run: yarn install --immutable
+      - run: yarn build
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:smoke
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -70,19 +71,48 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: solutions/package-lock.json
+          package-manager-cache: false
+      - uses: ./.github/actions/yarn
       - run: docker compose up --build --wait
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: yarn install --immutable
+      - run: yarn typecheck
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn playwright test
       - run: docker compose logs
         if: failure()
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: solutions-report
+          path: solutions/playwright-report
+          retention-days: 14
+
+  # The way of a visitor on Windows: install, build, start the app, run one solved case against it.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: ./.github/actions/yarn
+      - run: yarn install --immutable
+      - run: yarn build
+      - run: yarn install --immutable && yarn playwright install chromium
+        working-directory: solutions
+      - run: |
+          TEST_HOOKS=1 yarn start > app.log 2>&1 &
+          for _ in $(seq 1 30); do curl -fs http://localhost:3000/api/health && break; sleep 1; done
+          cd solutions && yarn playwright test cases/search-race
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: windows-report
           path: solutions/playwright-report
           retention-days: 14
 

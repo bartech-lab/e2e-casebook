@@ -7,7 +7,7 @@ scored against that case's planted bugs with the same 10 of 10 rule as the hand-
 
 ```sh
 node benchmark/run.ts --agent bonsai --case due-dates --runs 3
-npm run score -- due-dates --config benchmark/playwright.config.ts --tests bonsai/due-dates/ --approach-by run
+yarn score due-dates --config benchmark/playwright.config.ts --tests bonsai/due-dates/ --approach-by run
 ```
 
 `run.ts` needs Docker and `claude` and `omp` on `PATH` (their binaries are copied into the agent image). The app is

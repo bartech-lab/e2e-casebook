@@ -23,7 +23,7 @@ The `@naive` specs are skipped by default; run them with `NAIVE=1`.
 
 ## Evidence
 
-No planted bugs: the defect is in the tests. Measured with `npm run isolation` (`scripts/isolation.ts`)
+No planted bugs: the defect is in the tests. Measured with `yarn isolation` (`scripts/isolation.ts`)
 on 2026-10-22, app c2ef129: 10 batches per row, a fresh server (empty in-memory database, new
 shared sandbox) for every batch, `NAIVE=1`.
 
