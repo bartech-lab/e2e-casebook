@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM mcr.microsoft.com/playwright:v1.64.1-noble
 COPY claude omp /usr/local/bin/
 # A newer version of Yarn, for the one in workspace/package.json, needs its own address and checksum here.

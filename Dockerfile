@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Yarn for the processor of the computer that builds. A newer version needs its own two addresses and checksums here.
 FROM node:24-slim AS yarn-amd64
 ADD --checksum=sha256:b2e3144884f33e20c25a7ecb8eabebe584ec3f7fed76166e9cc6753053524819 https://github.com/yarnpkg/zpm/releases/download/v6.0.0-rc.25/yarn-x86_64-unknown-linux-musl.zip /yarn.zip
